@@ -2,7 +2,7 @@
 
 # Device API operation 参考
 
-PHP SDK 公开全部 78 个 Device API operation。
+PHP SDK 公开全部 80 个 Device API operation。
 
 `UnifyPort\Sdk\Generated\ApiTypes` 从同一 OpenAPI 生成 input/output component schema 别名，
 以及每个 operation 的 request/response 别名。方法 PHPDoc 会导入对应别名；
@@ -23,6 +23,7 @@ response 别名描述 `ApiResult::$data` 中的完整成功响应 envelope（无
 | Webhook Endpoints | `createWebhookEndpoint` | POST | `/v1/webhook-endpoints` | `CreateWebhookEndpointOperationRequest` | `CreateWebhookEndpointOperationResponse` | 是 | 从不 | 输入 |
 | Webhook Endpoints | `deactivateWebhookEndpoint` | POST | `/v1/webhook-endpoints/{endpoint_id}/deactivate` | `DeactivateWebhookEndpointOperationRequest` | `DeactivateWebhookEndpointOperationResponse` | 是 | 从不 | - |
 | Accounts | `deleteAccount` | DELETE | `/v1/accounts/{account_id}` | `DeleteAccountOperationRequest` | `DeleteAccountOperationResponse` | 是 | 从不 | - |
+| Conversations | `deleteConversation` | POST | `/v1/accounts/{account_id}/conversations/delete` | `DeleteConversationOperationRequest` | `DeleteConversationOperationResponse` | 是 | 从不 | - |
 | Conversations | `deleteConversationLabel` | POST | `/v1/accounts/{account_id}/conversations/labels/delete` | `DeleteConversationLabelOperationRequest` | `DeleteConversationLabelOperationResponse` | 是 | 从不 | - |
 | Webhook Endpoints | `deleteWebhookEndpoint` | DELETE | `/v1/webhook-endpoints/{endpoint_id}` | `DeleteWebhookEndpointOperationRequest` | `DeleteWebhookEndpointOperationResponse` | 是 | 从不 | - |
 | Messages | `editMessage` | POST | `/v1/messages/edit` | `EditMessageOperationRequest` | `EditMessageOperationResponse` | 是 | 从不 | - |
@@ -81,6 +82,7 @@ response 别名描述 `ApiResult::$data` 中的完整成功响应 envelope（无
 | Conversations | `unmuteConversation` | POST | `/v1/accounts/{account_id}/conversations/unmute` | `UnmuteConversationOperationRequest` | `UnmuteConversationOperationResponse` | 是 | 从不 | - |
 | Conversations | `unpinConversation` | POST | `/v1/accounts/{account_id}/conversations/unpin` | `UnpinConversationOperationRequest` | `UnpinConversationOperationResponse` | 是 | 从不 | - |
 | Accounts | `updateAccount` | PATCH | `/v1/accounts/{account_id}` | `UpdateAccountOperationRequest` | `UpdateAccountOperationResponse` | 是 | 从不 | 输入/输出 |
+| Accounts | `updateAccountProfile` | PATCH | `/v1/accounts/{account_id}/profile` | `UpdateAccountProfileOperationRequest` | `UpdateAccountProfileOperationResponse` | 是 | 从不 | 输入 |
 | API Keys | `updateApiKeyStatus` | PATCH | `/v1/api-keys/{key_id}` | `UpdateApiKeyStatusOperationRequest` | `UpdateApiKeyStatusOperationResponse` | 是 | 从不 | - |
 | Groups | `updateGroupInfo` | POST | `/v1/accounts/{account_id}/groups/update-info` | `UpdateGroupInfoOperationRequest` | `UpdateGroupInfoOperationResponse` | 是 | 从不 | - |
 | Groups | `updateGroupJoinRequests` | POST | `/v1/accounts/{account_id}/groups/join-requests/update` | `UpdateGroupJoinRequestsOperationRequest` | `UpdateGroupJoinRequestsOperationResponse` | 是 | 从不 | - |

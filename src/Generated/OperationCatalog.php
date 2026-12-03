@@ -287,6 +287,28 @@ final class OperationCatalog
             'requestBodyRequired' => false,
             'hasSuccessContent' => true,
         ],
+        'deleteConversation' => [
+            'operationId' => 'deleteConversation',
+            'method' => 'POST',
+            'path' => '/v1/accounts/{account_id}/conversations/delete',
+            'tag' => 'Conversations',
+            'summary' => '删除会话',
+            'authRequired' => true,
+            'mutability' => 'destructive',
+            'retryable' => false,
+            'secretInput' => false,
+            'secretOutput' => false,
+            'mcpExposure' => 'never',
+            'pathParameters' => [
+                [
+                    'name' => 'account_id',
+                    'required' => true,
+                ],
+            ],
+            'queryParameters' => [],
+            'requestBodyRequired' => true,
+            'hasSuccessContent' => true,
+        ],
         'deleteConversationLabel' => [
             'operationId' => 'deleteConversationLabel',
             'method' => 'POST',
@@ -1643,6 +1665,28 @@ final class OperationCatalog
             'retryable' => false,
             'secretInput' => true,
             'secretOutput' => true,
+            'mcpExposure' => 'never',
+            'pathParameters' => [
+                [
+                    'name' => 'account_id',
+                    'required' => true,
+                ],
+            ],
+            'queryParameters' => [],
+            'requestBodyRequired' => true,
+            'hasSuccessContent' => true,
+        ],
+        'updateAccountProfile' => [
+            'operationId' => 'updateAccountProfile',
+            'method' => 'PATCH',
+            'path' => '/v1/accounts/{account_id}/profile',
+            'tag' => 'Accounts',
+            'summary' => '修改渠道账号本人资料',
+            'authRequired' => true,
+            'mutability' => 'write',
+            'retryable' => false,
+            'secretInput' => true,
+            'secretOutput' => false,
             'mcpExposure' => 'never',
             'pathParameters' => [
                 [

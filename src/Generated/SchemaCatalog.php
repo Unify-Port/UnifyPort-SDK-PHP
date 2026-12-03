@@ -143,7 +143,7 @@ final class SchemaCatalog
                 ],
                 'auth_mode' => [
                     'type' => 'string',
-                    'description' => '授权模式，例如 qrcode、code、session。',
+                    'description' => '授权模式，例如 qrcode、code、session；TikTok 支持 qrcode 和 session，不支持两种模式原地切换。',
                 ],
                 'capabilities' => [
                     'type' => 'array',
@@ -156,7 +156,7 @@ final class SchemaCatalog
                 ],
                 'provider_account_ref' => [
                     'type' => 'string',
-                    'description' => '渠道侧账号公开标识。',
+                    'description' => '渠道侧账号公开标识。Facebook 个人账号使用个人 UID，公共主页使用各自的主页 ID。',
                 ],
                 'proxy' => [
                     '$ref' => '#/components/schemas/FreeFormObject',
@@ -236,7 +236,7 @@ final class SchemaCatalog
         ],
         'AccountCreateRequest' => [
             'type' => 'object',
-            'description' => '创建账号请求。`whatsapp-protocol` 凭证只能提交到 `/v1/accounts/{account_id}/auth/session` 的嵌套 `whatsapp-protocol` 对象；不能通过 provider_data 提交。`whatsapp-protocol` 账号不能在该 provider 与其他 provider 之间切换。',
+            'description' => '创建账号请求。TikTok 支持 qrcode/session；session 需对应地区有可用容量， 不支持两种模式原地切换。Cookie 登录凭证通过会话导入接口提交。 `whatsapp-protocol` 凭证只能提交到 `/v1/accounts/{account_id}/auth/session` 的嵌套 `whatsapp-protocol` 对象；不能通过 provider_data 提交。`whatsapp-protocol` 账号不能在该 provider 与其他 provider 之间切换。',
             'required' => [
                 'provider',
                 'region',
@@ -353,6 +353,97 @@ final class SchemaCatalog
                 'state',
             ],
             'description' => 'Safe public business operation result.',
+        ],
+        'AccountProfileFieldResults' => [
+            'type' => 'object',
+            'required' => [
+                'display_name',
+                'avatar_url',
+            ],
+            'additionalProperties' => false,
+            'properties' => [
+                'display_name' => [
+                    '$ref' => '#/components/schemas/AccountProfileFieldStatus',
+                ],
+                'avatar_url' => [
+                    '$ref' => '#/components/schemas/AccountProfileFieldStatus',
+                ],
+            ],
+        ],
+        'AccountProfileFieldStatus' => [
+            'type' => 'string',
+            'enum' => [
+                'sent',
+                'confirmed',
+                'rejected',
+                'not_ready',
+                'unsupported',
+                'unknown',
+                'not_attempted',
+            ],
+            'description' => 'sent 已发送，confirmed 已确认，rejected 渠道拒绝参数，not_ready 账号或会话未就绪，unsupported 渠道不支持该字段，unknown 写入结果未知，not_attempted 尚未发送。',
+        ],
+        'AccountProfileUpdateRequest' => [
+            'type' => 'object',
+            'minProperties' => 1,
+            'additionalProperties' => false,
+            'properties' => [
+                'display_name' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'description' => '渠道昵称。WhatsApp 协议号去除首尾空白后须为 1 至 25 个 Unicode 字符。',
+                ],
+                'avatar_url' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'format' => 'uri',
+                    'description' => '渠道可直接下载的 HTTPS 图片 URL，支持业务方自有域名和签名参数。WhatsApp 协议号支持 JPEG 和 PNG，原文件和转换后的 JPEG 均限 5 MiB。',
+                ],
+            ],
+        ],
+        'AccountProfileUpdateResult' => [
+            'oneOf' => [
+                [
+                    'type' => 'object',
+                    'required' => [
+                        'status',
+                    ],
+                    'additionalProperties' => false,
+                    'properties' => [
+                        'status' => [
+                            'type' => 'string',
+                            'enum' => [
+                                'sent',
+                                'confirmed',
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'type' => 'object',
+                    'required' => [
+                        'display_name',
+                        'avatar_url',
+                    ],
+                    'additionalProperties' => false,
+                    'properties' => [
+                        'display_name' => [
+                            'type' => 'string',
+                            'enum' => [
+                                'sent',
+                                'confirmed',
+                            ],
+                        ],
+                        'avatar_url' => [
+                            'type' => 'string',
+                            'enum' => [
+                                'sent',
+                                'confirmed',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ],
         'AccountProfileUpdatedWebhookEvent' => [
             'type' => 'object',
@@ -491,7 +582,7 @@ final class SchemaCatalog
                     ],
                 ],
                 'auth_payload' => [
-                    'description' => '当前授权步骤所需的渠道载荷。Passkey 流程可能返回 `type=passkey` 和 `public_key`，或返回 `type=passkey_confirmation` 及确认提示字段。',
+                    'description' => '当前授权步骤所需的渠道载荷。Passkey 流程可能返回 `type=passkey` 和 `public_key`，或返回 `type=passkey_confirmation` 及确认提示字段。 TikTok session 在需要交互时可能返回二维码或验证码提示；HTTP 200 不代表授权成功。',
                     'allOf' => [
                         [
                             '$ref' => '#/components/schemas/FreeFormObject',
@@ -725,7 +816,7 @@ final class SchemaCatalog
         ],
         'CallAnsweredWebhookEvent' => [
             'type' => 'object',
-            'description' => '仅内测工作区订阅匹配时投递，`*`、空数组或省略订阅均可匹配，具体事件列表须包含 call.answered；每次投递及重试重新核验资格，与 message.* 通话记录独立。呼入暂未开放。',
+            'description' => '普通工作区须显式订阅 call.answered 才能接收 WhatsApp 外呼事件；内测工作区也可使用通配、空数组或省略订阅。每次投递及重试重新核验资格及订阅。呼入暂未开放。',
             'required' => [
                 'id',
                 'type',
@@ -782,7 +873,7 @@ final class SchemaCatalog
                 'occurred_at',
                 'data',
             ],
-            'description' => '仅内测工作区订阅匹配时投递，`*`、空数组或省略订阅均可匹配，具体事件列表须包含 call.ended；每次投递及重试重新核验资格，与 message.* 通话记录独立。呼入暂未开放。外呼在尚无对端标识时结束，省略 data.sender；来电结束仍必须提供 sender，提供时必须包含真实 id。',
+            'description' => '普通工作区须显式订阅 call.ended 才能接收 WhatsApp 外呼事件；内测工作区也可使用通配、空数组或省略订阅。每次投递及重试重新核验资格及订阅。呼入暂未开放。外呼在尚无对端标识时结束，省略 data.sender；来电结束仍必须提供 sender，提供时必须包含真实 id。',
             'properties' => [
                 'id' => [
                     'type' => 'string',
@@ -1507,7 +1598,7 @@ final class SchemaCatalog
                 'username' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'WhatsApp 联系人的用户名（provider=whatsapp），与个人名称 push_name 独立。列表和详情仅在已获取到非空用户名时返回；缺失表示当前未知，不代表对方未设置，也不应据此清空已保存的用户名。',
+                    'description' => 'WhatsApp 或 TikTok 联系人的用户名。WhatsApp 列表和详情、TikTok 详情仅在取得非空用户名时返回。用户名独立于昵称，缺失时应保留已保存的用户名。',
                     'example' => 'alice_handle',
                 ],
                 'business_name' => [
@@ -1644,27 +1735,33 @@ final class SchemaCatalog
                     'enum' => [
                         'address_book',
                         'full_sync',
+                        'push_name',
+                        'avatar_change',
+                        'note',
                     ],
-                    'description' => 'address_book 表示通讯录更新；full_sync 表示收到的同步快照，不表示刚刚手动改名，也不保证完整通讯录或同步完成通知。',
+                    'description' => 'address_book 为通讯录保存名更新；full_sync 为收到的保存名同步快照，不保证完整同步；push_name 为对方昵称；avatar_change 为联系人头像；note 为联系人备注。',
                 ],
                 'changed_fields' => [
                     'type' => 'array',
                     'minItems' => 1,
                     'maxItems' => 2,
                     'uniqueItems' => true,
-                    'description' => '与本次 address_book 中出现的字段精确对应，顺序无含义；表示提供的更新字段，不证明服务端已比较旧值。',
+                    'description' => '与本次 contact 补丁字段精确对应，顺序无含义；保存名来源只包含 address_book 字段，昵称、头像和备注来源分别仅包含 push_name、avatar_url 或 note。',
                     'items' => [
                         'type' => 'string',
                         'enum' => [
                             'address_book.full_name',
                             'address_book.first_name',
+                            'push_name',
+                            'avatar_url',
+                            'note',
                         ],
                     ],
                 ],
                 'changed_at' => [
                     'type' => 'string',
                     'format' => 'date-time',
-                    'description' => '可靠的名称变更时间，以 RFC3339 UTC 表示并保留精度；未知时省略，不用 occurred_at 补齐。',
+                    'description' => '可靠的原生变更信号时间，以 RFC3339 UTC 表示并保留精度；未知时省略，不用 occurred_at 补齐。头像 URL 是处理时的当前快照，不保证还原该时刻的历史图片。',
                 ],
             ],
         ],
@@ -1673,7 +1770,6 @@ final class SchemaCatalog
             'additionalProperties' => false,
             'required' => [
                 'id',
-                'address_book',
             ],
             'properties' => [
                 'id' => [
@@ -1690,6 +1786,26 @@ final class SchemaCatalog
                 ],
                 'address_book' => [
                     '$ref' => '#/components/schemas/ContactAddressBook',
+                ],
+                'push_name' => [
+                    'type' => 'string',
+                    'description' => '本次提供的对方昵称；空字符串表示清空，不覆盖通讯录保存名。',
+                ],
+                'note' => [
+                    'type' => 'string',
+                    'description' => '本次变更后的完整联系人备注，空字符串表示清空。',
+                ],
+                'avatar_url' => [
+                    'type' => 'string',
+                    'description' => '当前联系人头像下载 URL；空字符串表示头像移除信号与重复空快照确认后的清空。非空 URL 可能带有有效期，应及时下载。',
+                    'anyOf' => [
+                        [
+                            'const' => '',
+                        ],
+                        [
+                            'format' => 'uri',
+                        ],
+                    ],
                 ],
             ],
         ],
@@ -1733,6 +1849,9 @@ final class SchemaCatalog
                                             ],
                                         ],
                                     ],
+                                ],
+                                'required' => [
+                                    'address_book',
                                 ],
                             ],
                         ],
@@ -1798,6 +1917,9 @@ final class SchemaCatalog
                                         ],
                                     ],
                                 ],
+                                'required' => [
+                                    'address_book',
+                                ],
                             ],
                         ],
                     ],
@@ -1833,6 +1955,169 @@ final class SchemaCatalog
                                             'contains' => [
                                                 'const' => 'address_book.first_name',
                                             ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            'oneOf' => [
+                [
+                    'properties' => [
+                        'event' => [
+                            'properties' => [
+                                'source' => [
+                                    'enum' => [
+                                        'address_book',
+                                        'full_sync',
+                                    ],
+                                ],
+                            ],
+                        ],
+                        'contact' => [
+                            'required' => [
+                                'address_book',
+                            ],
+                            'not' => [
+                                'anyOf' => [
+                                    [
+                                        'required' => [
+                                            'note',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'push_name',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'avatar_url',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'properties' => [
+                        'event' => [
+                            'properties' => [
+                                'source' => [
+                                    'const' => 'push_name',
+                                ],
+                                'changed_fields' => [
+                                    'const' => [
+                                        'push_name',
+                                    ],
+                                ],
+                            ],
+                        ],
+                        'contact' => [
+                            'required' => [
+                                'push_name',
+                            ],
+                            'not' => [
+                                'anyOf' => [
+                                    [
+                                        'required' => [
+                                            'note',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'address_book',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'avatar_url',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'properties' => [
+                        'event' => [
+                            'properties' => [
+                                'source' => [
+                                    'const' => 'avatar_change',
+                                ],
+                                'changed_fields' => [
+                                    'const' => [
+                                        'avatar_url',
+                                    ],
+                                ],
+                            ],
+                        ],
+                        'contact' => [
+                            'required' => [
+                                'avatar_url',
+                            ],
+                            'not' => [
+                                'anyOf' => [
+                                    [
+                                        'required' => [
+                                            'note',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'address_book',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'push_name',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'properties' => [
+                        'event' => [
+                            'required' => [
+                                'changed_at',
+                            ],
+                            'properties' => [
+                                'source' => [
+                                    'const' => 'note',
+                                ],
+                                'changed_fields' => [
+                                    'const' => [
+                                        'note',
+                                    ],
+                                ],
+                            ],
+                        ],
+                        'contact' => [
+                            'required' => [
+                                'note',
+                            ],
+                            'not' => [
+                                'anyOf' => [
+                                    [
+                                        'required' => [
+                                            'address_book',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'push_name',
+                                        ],
+                                    ],
+                                    [
+                                        'required' => [
+                                            'avatar_url',
                                         ],
                                     ],
                                 ],
@@ -1954,6 +2239,10 @@ final class SchemaCatalog
                             'example' => false,
                         ],
                     ],
+                ],
+                'history_cursor' => [
+                    'type' => 'string',
+                    'description' => '可补拉的 TikTok 私聊起始游标，首次请求时原样传入 before.cursor。',
                 ],
             ],
         ],
@@ -2164,6 +2453,11 @@ final class SchemaCatalog
                     'description' => '该消息相对于当前账号的收发方向；inbound 为接收，outbound 为发送。',
                 ],
             ],
+            'not' => [
+                'required' => [
+                    'cursor',
+                ],
+            ],
         ],
         'ConversationHistoryMessage' => [
             'type' => 'object',
@@ -2194,6 +2488,59 @@ final class SchemaCatalog
                     '$ref' => '#/components/schemas/MessageReferral',
                 ],
             ],
+            'allOf' => [
+                [
+                    'if' => [
+                        'anyOf' => [
+                            [
+                                'required' => [
+                                    'shared_post',
+                                ],
+                            ],
+                            [
+                                'required' => [
+                                    'type',
+                                ],
+                                'properties' => [
+                                    'type' => [
+                                        'const' => 'shared_post',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                    'then' => [
+                        '$ref' => '#/components/schemas/TikTokSharedPostMessage',
+                    ],
+                ],
+                [
+                    'if' => [
+                        'anyOf' => [
+                            [
+                                'required' => [
+                                    'payment',
+                                ],
+                            ],
+                            [
+                                'required' => [
+                                    'type',
+                                ],
+                                'properties' => [
+                                    'type' => [
+                                        'const' => 'payment',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                    'then' => [
+                        '$ref' => '#/components/schemas/PaymentCardMessage',
+                    ],
+                ],
+                [
+                    '$ref' => '#/components/schemas/MessageWithOptionalQuotedMessage',
+                ],
+            ],
         ],
         'ConversationHistoryRequest' => [
             'type' => 'object',
@@ -2204,11 +2551,29 @@ final class SchemaCatalog
             'properties' => [
                 'conversation_id' => [
                     'type' => 'string',
-                    'pattern' => '^[0-9]+@lid$',
-                    'description' => 'WhatsApp 标准私聊 LID；必须属于 before 指向的会话，不接受手机号或其他会话类型。',
+                    'description' => 'TikTok 会话列表返回的私聊 ID，或 WhatsApp 标准私聊 LID。',
+                    'minLength' => 1,
                 ],
                 'before' => [
-                    '$ref' => '#/components/schemas/ConversationHistoryBefore',
+                    'oneOf' => [
+                        [
+                            '$ref' => '#/components/schemas/ConversationHistoryBefore',
+                        ],
+                        [
+                            'type' => 'object',
+                            'required' => [
+                                'cursor',
+                            ],
+                            'additionalProperties' => false,
+                            'properties' => [
+                                'cursor' => [
+                                    'type' => 'string',
+                                    'minLength' => 1,
+                                    'description' => '同一账号和会话的历史游标，按字符串原样回传。',
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
                 'limit' => [
                     'type' => 'integer',
@@ -2216,6 +2581,22 @@ final class SchemaCatalog
                     'maximum' => 50,
                     'default' => 50,
                     'description' => '请求数量，不保证实际返回相同数量；仅省略时默认 50，显式 null、0、非整数或超过 50 均返回 invalid_request。',
+                ],
+            ],
+            'if' => [
+                'properties' => [
+                    'before' => [
+                        'required' => [
+                            'message_id',
+                        ],
+                    ],
+                ],
+            ],
+            'then' => [
+                'properties' => [
+                    'conversation_id' => [
+                        'pattern' => '^[0-9]+@lid$',
+                    ],
                 ],
             ],
         ],
@@ -2233,12 +2614,20 @@ final class SchemaCatalog
                     ],
                     'description' => '本次批次来自按需补拉；不标识具体请求或补拉完成状态。',
                 ],
+                'has_more' => [
+                    'type' => 'boolean',
+                    'description' => 'TikTok 当前页是否还有更早消息。',
+                ],
+                'next_cursor' => [
+                    'type' => 'string',
+                    'description' => '仅在 TikTok 的 has_more=true 时提供，原样传给下一次请求的 before.cursor。',
+                ],
             ],
         ],
         'ConversationHistoryWebhookEvent' => [
             'type' => 'object',
             'additionalProperties' => true,
-            'description' => '同一会话的一批历史可通过多个 conversation.history 事件提供；按 provider、account_id、data.conversation.id 和消息 id 合并全部事件，不以事件个数或单个事件内的消息数量判断完整历史已恢复。每条消息保持完整，不截短字段；按需事件均保留 data.history.source=on_demand，不产生 account.history.synced。',
+            'description' => '按渠道、账号、会话和原生消息 ID 合并历史分片，回调可能重复或乱序。WhatsApp 自动同步批次完成时发送一次 account.history.synced；按需补拉沿用 source=on_demand，不产生该完成事件。',
             'required' => [
                 'id',
                 'type',
@@ -2303,6 +2692,63 @@ final class SchemaCatalog
                             '$ref' => '#/components/schemas/ConversationHistorySource',
                             'description' => '仅按需补拉批次提供；自动历史同步继续沿用原有结构。',
                         ],
+                    ],
+                ],
+            ],
+            'allOf' => [
+                [
+                    'if' => [
+                        'properties' => [
+                            'data' => [
+                                'properties' => [
+                                    'messages' => [
+                                        'contains' => [
+                                            'required' => [
+                                                'shared_post',
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                    'then' => [
+                        'properties' => [
+                            'provider' => [
+                                'const' => 'tiktok',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            'if' => [
+                'properties' => [
+                    'data' => [
+                        'required' => [
+                            'messages',
+                        ],
+                        'properties' => [
+                            'messages' => [
+                                'contains' => [
+                                    'type' => 'object',
+                                    'required' => [
+                                        'type',
+                                    ],
+                                    'properties' => [
+                                        'type' => [
+                                            'const' => 'payment',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            'then' => [
+                'properties' => [
+                    'provider' => [
+                        'const' => 'whatsapp',
                     ],
                 ],
             ],
@@ -2568,6 +3014,11 @@ final class SchemaCatalog
                         'up_to_message_sender_id' => [
                             'type' => 'string',
                             'description' => 'WhatsApp 消息级已读的渠道侧发送者标识，与非空 up_to_message_id 成对提供；群聊应传 Webhook 事件中的 data.sender.id。多个消息 ID 必须属于同一发送者。Telegram 不支持此参数，提供非空值时返回 invalid_request。',
+                        ],
+                        'receipt_type' => [
+                            'type' => 'string',
+                            'default' => 'read',
+                            'description' => '允许 read 和 played，去除首尾空白后校验，省略或为空时按 read 处理。played 仅适用于 WhatsApp，须同时提供非空 up_to_message_id 和 up_to_message_sender_id；其他值或渠道使用 played 时返回 invalid_request。',
                         ],
                     ],
                 ],
@@ -3463,6 +3914,45 @@ final class SchemaCatalog
                     'type' => 'string',
                     'enum' => [
                         'invite_link_changed',
+                    ],
+                ],
+            ],
+        ],
+        'GroupInviteMessagePayload' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'type',
+                'group_invite',
+            ],
+            'properties' => [
+                'type' => [
+                    'type' => 'string',
+                    'enum' => [
+                        'group_invite',
+                    ],
+                ],
+                'group_invite' => [
+                    'type' => 'object',
+                    'additionalProperties' => false,
+                    'required' => [
+                        'group_id',
+                    ],
+                    'properties' => [
+                        'group_id' => [
+                            'type' => 'string',
+                            'pattern' => '^[A-Za-z0-9_-]+@g[.]us$',
+                            'description' => '被邀请加入的群 JID。',
+                        ],
+                        'preview_size' => [
+                            'type' => 'string',
+                            'enum' => [
+                                'small',
+                                'large',
+                            ],
+                            'default' => 'small',
+                            'description' => '请求的卡片尺寸。最终样式由接收端决定。',
+                        ],
                     ],
                 ],
             ],
@@ -5368,6 +5858,24 @@ final class SchemaCatalog
                         ],
                     ],
                 ],
+                [
+                    'if' => [
+                        'properties' => [
+                            'type' => [
+                                'not' => [
+                                    'const' => 'group_invite',
+                                ],
+                            ],
+                        ],
+                    ],
+                    'then' => [
+                        'type' => 'object',
+                        'additionalProperties' => true,
+                        'properties' => [
+                            'group_invite' => false,
+                        ],
+                    ],
+                ],
             ],
             'oneOf' => [
                 [
@@ -5388,9 +5896,123 @@ final class SchemaCatalog
                 [
                     '$ref' => '#/components/schemas/StickerMessagePayload',
                 ],
+                [
+                    '$ref' => '#/components/schemas/GroupInviteMessagePayload',
+                ],
             ],
             'discriminator' => [
                 'propertyName' => 'type',
+            ],
+        ],
+        'MessagePayment' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'kind',
+                'pix_static_code',
+            ],
+            'properties' => [
+                'kind' => [
+                    'type' => 'string',
+                    'enum' => [
+                        'review_and_pay',
+                        'payment_info',
+                    ],
+                ],
+                'currency' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                ],
+                'reference_id' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                ],
+                'total_amount' => [
+                    'type' => 'object',
+                    'additionalProperties' => false,
+                    'required' => [
+                        'value',
+                        'offset',
+                    ],
+                    'description' => '原始整数金额和缩放因子；零值有效，字段不完整时省略整个金额对象。',
+                    'properties' => [
+                        'value' => [
+                            'type' => 'integer',
+                            'format' => 'int64',
+                            'minimum' => 0,
+                            'maximum' => '9223372036854776000',
+                        ],
+                        'offset' => [
+                            'type' => 'integer',
+                            'format' => 'int64',
+                            'minimum' => 1,
+                            'maximum' => '9223372036854776000',
+                        ],
+                    ],
+                ],
+                'pix_static_code' => [
+                    'type' => 'object',
+                    'additionalProperties' => false,
+                    'required' => [
+                        'key',
+                    ],
+                    'properties' => [
+                        'key' => [
+                            'type' => 'string',
+                            'pattern' => '\\S',
+                        ],
+                        'merchant_name' => [
+                            'type' => 'string',
+                            'pattern' => '\\S',
+                        ],
+                        'key_type' => [
+                            'type' => 'string',
+                            'pattern' => '\\S',
+                        ],
+                    ],
+                ],
+                'order' => [
+                    'type' => 'object',
+                    'additionalProperties' => false,
+                    'required' => [
+                        'status',
+                    ],
+                    'properties' => [
+                        'status' => [
+                            'type' => 'string',
+                            'pattern' => '\\S',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        'MessagePaymentReceivedWebhookEvent' => [
+            'allOf' => [
+                [
+                    '$ref' => '#/components/schemas/MessageReferralWebhookEvent',
+                ],
+                [
+                    'type' => 'object',
+                    'properties' => [
+                        'type' => [
+                            'const' => 'message.received',
+                        ],
+                        'provider' => [
+                            'const' => 'whatsapp',
+                        ],
+                        'data' => [
+                            'type' => 'object',
+                            'required' => [
+                                'message',
+                            ],
+                            'properties' => [
+                                'message' => [
+                                    '$ref' => '#/components/schemas/PaymentCardMessage',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
             ],
         ],
         'MessagePinChange' => [
@@ -5823,6 +6445,14 @@ final class SchemaCatalog
                 ],
                 'referral' => [
                     '$ref' => '#/components/schemas/MessageReferral',
+                ],
+                'quoted_message' => [
+                    '$ref' => '#/components/schemas/QuotedMessage',
+                ],
+            ],
+            'allOf' => [
+                [
+                    '$ref' => '#/components/schemas/MessageWithOptionalQuotedMessage',
                 ],
             ],
         ],
@@ -6633,6 +7263,34 @@ final class SchemaCatalog
                 ],
             ],
         ],
+        'MessageWithOptionalQuotedMessage' => [
+            'type' => 'object',
+            'additionalProperties' => true,
+            'properties' => [
+                'quoted_message' => [
+                    '$ref' => '#/components/schemas/QuotedMessage',
+                ],
+            ],
+            'dependentRequired' => [
+                'quoted_message' => [
+                    'reply_to_message_id',
+                ],
+            ],
+            'if' => [
+                'required' => [
+                    'quoted_message',
+                ],
+            ],
+            'then' => [
+                'properties' => [
+                    'reply_to_message_id' => [
+                        'type' => 'string',
+                        'minLength' => 1,
+                        'pattern' => '\\S',
+                    ],
+                ],
+            ],
+        ],
         'MessageWithOptionalReferral' => [
             'type' => 'object',
             'additionalProperties' => true,
@@ -6644,6 +7302,11 @@ final class SchemaCatalog
                 ],
                 'referral' => [
                     '$ref' => '#/components/schemas/MessageReferral',
+                ],
+            ],
+            'allOf' => [
+                [
+                    '$ref' => '#/components/schemas/MessageWithOptionalQuotedMessage',
                 ],
             ],
         ],
@@ -6670,6 +7333,33 @@ final class SchemaCatalog
                     'minLength' => 1,
                     'description' => '浏览器生成的 WebAuthn 凭证响应序列化后的完整 JSON 字符串。',
                 ],
+            ],
+        ],
+        'PaymentCardMessage' => [
+            'type' => 'object',
+            'additionalProperties' => true,
+            'required' => [
+                'id',
+                'type',
+                'payment',
+                'text',
+            ],
+            'properties' => [
+                'id' => [
+                    'type' => 'string',
+                    'pattern' => '\\S',
+                ],
+                'type' => [
+                    'const' => 'payment',
+                ],
+                'payment' => [
+                    '$ref' => '#/components/schemas/MessagePayment',
+                ],
+                'text' => [
+                    'type' => 'string',
+                    'pattern' => '\\S',
+                ],
+                'reply_token' => false,
             ],
         ],
         'PollMessagePayload' => [
@@ -6924,13 +7614,13 @@ final class SchemaCatalog
                 ],
                 'comment_id' => [
                     '$ref' => '#/components/schemas/PostResourceID',
-                    'description' => '省略时发布一级评论；提供时表示回复目标帖子下的一级评论，不预先确认其所属帖子或层级。显式空串、纯空白、null 或非字符串均不合法。',
+                    'description' => '省略时发布一级评论；提供时表示回复目标帖子下的一级评论，API 不预先确认其所属帖子或层级。Facebook 使用返回的完整评论 id，不使用 legacy ID。显式空串、纯空白、null 或非字符串均不合法。',
                 ],
                 'text' => [
                     'type' => 'string',
                     'minLength' => 1,
                     'pattern' => '\\S',
-                    'description' => '非空白正文，保留原文，不自动删除首尾空格。',
+                    'description' => '非空白正文，保留原文，不自动删除首尾空格。Facebook 最多 16000 个 Unicode 字符；不支持附件评论。',
                 ],
             ],
         ],
@@ -7080,6 +7770,11 @@ final class SchemaCatalog
                         'type' => 'string',
                     ],
                 ],
+                'redirect_url' => [
+                    'type' => 'string',
+                    'format' => 'uri',
+                    'description' => '创建时为本次会话指定的授权成功回跳地址，未指定时省略。',
+                ],
             ],
         ],
         'ProviderInputName' => [
@@ -7111,7 +7806,7 @@ final class SchemaCatalog
                 'tiktok',
                 'whatsapp-protocol',
             ],
-            'description' => '响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。',
+            'description' => '响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。',
         ],
         'ProviderProfile' => [
             'type' => 'object',
@@ -7119,7 +7814,7 @@ final class SchemaCatalog
             'properties' => [
                 'id' => [
                     'type' => 'string',
-                    'description' => '渠道侧账号标识。WhatsApp 返回 LID 格式；该字段在账号资料同步完成前可能缺失。',
+                    'description' => '渠道侧账号标识。WhatsApp 返回 LID 格式。Facebook 个人账号返回个人 UID，公共主页返回主页 ID。该字段在账号资料同步完成前可能缺失。',
                 ],
                 'device_id' => [
                     '$ref' => '#/components/schemas/WhatsAppDeviceID',
@@ -7225,6 +7920,244 @@ final class SchemaCatalog
                 ],
             ],
             'additionalProperties' => true,
+        ],
+        'QuotedMessage' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'id',
+            ],
+            'description' => '收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。',
+            'properties' => [
+                'id' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'kind' => [
+                    'type' => 'string',
+                    'enum' => [
+                        'message',
+                        'status',
+                    ],
+                    'description' => '有可靠来源时提供；status 表示动态，message 表示普通消息。缺失表示未知，不能默认 message。',
+                ],
+                'conversation' => [
+                    '$ref' => '#/components/schemas/QuotedMessageConversation',
+                ],
+                'sender' => [
+                    '$ref' => '#/components/schemas/QuotedMessageSender',
+                ],
+                'text' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'attachments' => [
+                    'type' => 'array',
+                    'minItems' => 1,
+                    'items' => [
+                        '$ref' => '#/components/schemas/QuotedMessageAttachment',
+                    ],
+                ],
+            ],
+        ],
+        'QuotedMessageAttachment' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'type',
+            ],
+            'description' => '沿用标准附件字段；资源 URL 可缺失。thumbnail_url 保留为可选公共字段，本次引用媒体取回不单独生成缩略图；缺失地址不证明媒体已过期。',
+            'properties' => [
+                'type' => [
+                    'type' => 'string',
+                    'enum' => [
+                        'image',
+                        'video',
+                        'audio',
+                        'document',
+                    ],
+                ],
+                'id' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'url' => [
+                    '$ref' => '#/components/schemas/MessageLinkPreviewHTTPURL',
+                ],
+                'thumbnail_url' => [
+                    '$ref' => '#/components/schemas/MessageLinkPreviewHTTPURL',
+                ],
+                'mimetype' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'title' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'description' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'size' => [
+                    'type' => 'integer',
+                    'minimum' => 0,
+                    'maximum' => 9007199254740991,
+                ],
+                'duration_ms' => [
+                    'type' => 'integer',
+                    'minimum' => 0,
+                    'maximum' => 9007199254740991,
+                ],
+                'metadata' => [
+                    '$ref' => '#/components/schemas/QuotedMessageDimensions',
+                ],
+            ],
+        ],
+        'QuotedMessageConversation' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'id',
+                'type',
+            ],
+            'properties' => [
+                'id' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'type' => [
+                    '$ref' => '#/components/schemas/ConversationType',
+                ],
+            ],
+        ],
+        'QuotedMessageDimensions' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'minProperties' => 1,
+            'properties' => [
+                'width' => [
+                    'type' => 'integer',
+                    'minimum' => 0,
+                    'maximum' => 9007199254740991,
+                ],
+                'height' => [
+                    'type' => 'integer',
+                    'minimum' => 0,
+                    'maximum' => 9007199254740991,
+                ],
+            ],
+        ],
+        'QuotedMessageSender' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'id',
+            ],
+            'properties' => [
+                'id' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+                'type' => [
+                    'type' => 'string',
+                    'enum' => [
+                        'user',
+                        'bot',
+                    ],
+                ],
+                'name' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'pattern' => '\\S',
+                ],
+            ],
+        ],
+        'QuotedMessageWebhookEvent' => [
+            'allOf' => [
+                [
+                    '$ref' => '#/components/schemas/MessageReferralWebhookEvent',
+                ],
+                [
+                    'type' => 'object',
+                    'properties' => [
+                        'provider' => [
+                            'enum' => [
+                                'whatsapp',
+                            ],
+                        ],
+                        'data' => [
+                            'properties' => [
+                                'message' => [
+                                    '$ref' => '#/components/schemas/MessageWithOptionalQuotedMessage',
+                                ],
+                                'messages' => [
+                                    'type' => 'array',
+                                    'items' => [
+                                        '$ref' => '#/components/schemas/MessageWithOptionalQuotedMessage',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                    'oneOf' => [
+                        [
+                            'properties' => [
+                                'type' => [
+                                    'enum' => [
+                                        'message.received',
+                                        'message.updated',
+                                    ],
+                                ],
+                                'data' => [
+                                    'required' => [
+                                        'message',
+                                    ],
+                                    'properties' => [
+                                        'message' => [
+                                            'required' => [
+                                                'quoted_message',
+                                                'reply_to_message_id',
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                        [
+                            'properties' => [
+                                'type' => [
+                                    'const' => 'conversation.history',
+                                ],
+                                'data' => [
+                                    'required' => [
+                                        'messages',
+                                    ],
+                                    'properties' => [
+                                        'messages' => [
+                                            'minItems' => 1,
+                                            'contains' => [
+                                                'required' => [
+                                                    'quoted_message',
+                                                    'reply_to_message_id',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ],
         'ReceivedContactCard' => [
             'type' => 'object',
@@ -7476,7 +8409,10 @@ final class SchemaCatalog
                                 'properties' => [
                                     'type' => [
                                         'not' => [
-                                            'const' => 'sticker',
+                                            'enum' => [
+                                                'sticker',
+                                                'group_invite',
+                                            ],
                                         ],
                                     ],
                                 ],
@@ -7562,8 +8498,23 @@ final class SchemaCatalog
                 'whatsapp-protocol' => [
                     '$ref' => '#/components/schemas/WhatsAppProtocolSessionImportParams',
                 ],
+                'tiktok' => [
+                    '$ref' => '#/components/schemas/TikTokSessionImportParams',
+                ],
             ],
             'additionalProperties' => true,
+            'allOf' => [
+                [
+                    'if' => [
+                        'required' => [
+                            'tiktok',
+                        ],
+                    ],
+                    'then' => [
+                        'maxProperties' => 1,
+                    ],
+                ],
+            ],
         ],
         'StandardEventType' => [
             'type' => 'string',
@@ -7716,6 +8667,137 @@ final class SchemaCatalog
                 ],
             ],
         ],
+        'TikTokSessionCookie' => [
+            'type' => 'object',
+            'additionalProperties' => true,
+            'required' => [
+                'name',
+                'value',
+                'domain',
+                'path',
+            ],
+            'properties' => [
+                'name' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                ],
+                'value' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'writeOnly' => true,
+                ],
+                'domain' => [
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'description' => '非空 Cookie 域，保留导出值。',
+                ],
+                'path' => [
+                    'type' => 'string',
+                    'pattern' => '^/',
+                ],
+                'expires' => [
+                    'type' => 'number',
+                    'description' => '导出的 Unix 秒时间戳或会话 Cookie 标记；不在导入阶段判断是否过期。',
+                ],
+                'secure' => [
+                    'type' => 'boolean',
+                ],
+                'http_only' => [
+                    'type' => 'boolean',
+                ],
+                'same_site' => [
+                    'type' => 'string',
+                ],
+            ],
+        ],
+        'TikTokSessionImportParams' => [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => [
+                'cookies',
+            ],
+            'description' => '仅用于 auth_mode=session 的 TikTok 账号；整个导入 JSON 不超过 65536 字节。 格式通过不表示凭证有效或授权成功。需要扫码或验证码时会返回相应等待状态，session 模式暂不提供其交互接续。',
+            'properties' => [
+                'user_id' => [
+                    'type' => 'string',
+                    'description' => '可选兼容字段，不用于身份校验或绑定；实际身份以授权结果为准。',
+                ],
+                'cookies' => [
+                    'type' => 'array',
+                    'minItems' => 1,
+                    'maxItems' => 128,
+                    'writeOnly' => true,
+                    'description' => 'Cookie 数组；同名同域不可重复，其他导出属性予以保留。有效性由登录结果判断。',
+                    'items' => [
+                        '$ref' => '#/components/schemas/TikTokSessionCookie',
+                    ],
+                ],
+            ],
+        ],
+        'TikTokSharedPostMessage' => [
+            'type' => 'object',
+            'required' => [
+                'type',
+                'shared_post',
+            ],
+            'properties' => [
+                'type' => [
+                    'const' => 'shared_post',
+                ],
+                'shared_post' => [
+                    'type' => 'object',
+                    'required' => [
+                        'post_id',
+                    ],
+                    'properties' => [
+                        'post_id' => [
+                            'type' => 'string',
+                            'minLength' => 1,
+                            'description' => '被分享的作品 ID，按字符串保存。外层消息 id 标识这条私信。',
+                        ],
+                        'cover_url' => [
+                            'type' => 'string',
+                            'format' => 'uri',
+                            'description' => '可选的作品封面图片地址。',
+                        ],
+                        'video_url' => [
+                            'type' => 'string',
+                            'format' => 'uri',
+                            'description' => '可选的 TikTok 作品网页链接，供用户点击打开。缺少封面或链接时仍可用 post_id 保留卡片。',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        'TikTokSharedPostReceivedWebhookEvent' => [
+            'allOf' => [
+                [
+                    '$ref' => '#/components/schemas/MessageReferralWebhookEvent',
+                ],
+                [
+                    'type' => 'object',
+                    'properties' => [
+                        'type' => [
+                            'const' => 'message.received',
+                        ],
+                        'provider' => [
+                            'const' => 'tiktok',
+                        ],
+                        'data' => [
+                            'type' => 'object',
+                            'required' => [
+                                'message',
+                            ],
+                            'properties' => [
+                                'message' => [
+                                    '$ref' => '#/components/schemas/TikTokSharedPostMessage',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
         'WebhookEndpoint' => [
             'type' => 'object',
             'required' => [
@@ -7790,7 +8872,7 @@ final class SchemaCatalog
                     'items' => [
                         '$ref' => '#/components/schemas/StandardEventType',
                     ],
-                    'description' => '为空、省略或包含 `*` 表示接收当前工作区有权接收的全部事件，包括 contact.updated；is_beta=true 的内测工作区还包含 call.incoming、call.answered、call.ended，无需额外逐项订阅。非内测工作区可以使用通配订阅，但不会收到通话事件；明确订阅通话事件仍返回 403 beta_feature_not_enabled（41002）。非通配的具体事件列表仅接收列出的事件。每次投递、重试及死信重放均重新核验内测资格，查询异常不放行。呼入暂未开放；message.* 通话记录不受内测门禁影响。',
+                    'description' => '为空、省略或包含 `*` 时匹配常规事件。订阅 message.read 同时接收 WhatsApp 播放回执，其 data.event.receipt_type 为 played。普通工作区必须显式列出 call.answered、call.ended 才能收到相应 WhatsApp 外呼事件，单独使用 `*`、空数组或省略列表不会收到。内测工作区的通配、空数组或省略列表也匹配通话事件。普通工作区显式订阅预留的 call.incoming 时返回 403 beta_feature_not_enabled（41002）。每次投递、重试及死信重放均重新核验资格及订阅。呼入暂未开放；message.* 通话记录独立。',
                 ],
                 'signing_secret' => [
                     'type' => 'string',
@@ -7922,6 +9004,83 @@ final class SchemaCatalog
             'minimum' => 0,
             'maximum' => 65535,
             'description' => '已确认的 WhatsApp 设备编号；0 是有效值，未知时整个字段省略，不返回 null 或空串。',
+        ],
+        'WhatsAppGroupMentionAllWebhookEvent' => [
+            'type' => 'object',
+            'additionalProperties' => true,
+            'required' => [
+                'id',
+                'type',
+                'provider',
+                'account_id',
+                'occurred_at',
+                'data',
+            ],
+            'properties' => [
+                'id' => [
+                    'type' => 'string',
+                    'description' => 'Webhook 事件 ID，用于幂等处理。',
+                ],
+                'type' => [
+                    'type' => 'string',
+                    'enum' => [
+                        'message.received',
+                        'message.updated',
+                    ],
+                ],
+                'provider' => [
+                    'type' => 'string',
+                    'const' => 'whatsapp',
+                ],
+                'account_id' => [
+                    'type' => 'string',
+                ],
+                'occurred_at' => [
+                    'type' => 'string',
+                    'format' => 'date-time',
+                ],
+                'data' => [
+                    'type' => 'object',
+                    'additionalProperties' => true,
+                    'required' => [
+                        'conversation',
+                        'message',
+                    ],
+                    'properties' => [
+                        'conversation' => [
+                            'type' => 'object',
+                            'additionalProperties' => true,
+                            'required' => [
+                                'id',
+                                'type',
+                            ],
+                            'properties' => [
+                                'id' => [
+                                    'type' => 'string',
+                                ],
+                                'type' => [
+                                    'type' => 'string',
+                                    'const' => 'group',
+                                ],
+                            ],
+                        ],
+                        'message' => [
+                            'type' => 'object',
+                            'additionalProperties' => true,
+                            'properties' => [
+                                'id' => [
+                                    'type' => 'string',
+                                    'description' => '消息 ID。编辑事件使用原消息 ID。',
+                                ],
+                                'mention_all' => [
+                                    'type' => 'boolean',
+                                    'description' => '可选。true 表示全员提及。完整文本编辑可显式返回 false 清除旧状态，缺省时保留已保存的状态。',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ],
         'WhatsAppMessageDeviceSender' => [
             'type' => 'object',

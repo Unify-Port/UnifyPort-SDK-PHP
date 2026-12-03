@@ -663,6 +663,10 @@ function phpStanShapeKey(string $name): string
 
 function phpStanLiteral(mixed $value): string
 {
+    // 数组常量按固定槽位表达，才能区分联系人不同来源的 changed_fields。
+    if (is_array($value) && array_is_list($value)) {
+        return 'array{' . implode(', ', array_map(phpStanLiteral(...), $value)) . '}';
+    }
     if (is_string($value) || is_int($value) || is_float($value) || is_bool($value) || $value === null) {
         return var_export($value, true);
     }

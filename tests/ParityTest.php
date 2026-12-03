@@ -19,11 +19,11 @@ final class ParityTest extends TestCase
         $client = SdkFactory::client(new QueueHttpClient([new Response()]));
         $operations = OperationCatalog::all();
 
-        self::assertCount(78, $operations);
+        self::assertCount(80, $operations);
         foreach (array_keys($operations) as $operationId) {
             self::assertTrue(method_exists($client, $operationId), $operationId);
         }
-        self::assertCount(225, SchemaCatalog::all());
+        self::assertCount(245, SchemaCatalog::all());
     }
 
     public function testResourceAndPolicyCountsMatchNodeBaseline(): void
@@ -54,10 +54,10 @@ final class ParityTest extends TestCase
             'API Keys' => 4,
             'Account Auth' => 11,
             'Account Runtime' => 4,
-            'Accounts' => 6,
+            'Accounts' => 7,
             'Calls' => 3,
             'Contacts' => 8,
-            'Conversations' => 14,
+            'Conversations' => 15,
             'Groups' => 10,
             'Messages' => 5,
             'Posts' => 4,
@@ -67,14 +67,14 @@ final class ParityTest extends TestCase
         ], $tags);
         self::assertSame([
             'read' => 25,
-            'write' => 45,
-            'destructive' => 8,
+            'write' => 46,
+            'destructive' => 9,
             'retryable' => 19,
-            'secretInput' => 9,
+            'secretInput' => 10,
             'secretOutput' => 16,
             'mcpRead' => 3,
             'mcpWrite' => 1,
-            'mcpNever' => 74,
+            'mcpNever' => 76,
         ], $policyCounts);
     }
 

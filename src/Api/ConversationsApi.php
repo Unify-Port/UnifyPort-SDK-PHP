@@ -17,6 +17,8 @@ use UnifyPort\Sdk\UnifyPortDeviceClient;
 
 /**
  * operation 别名从同一 OpenAPI 生成，方法继续使用 array 与 OperationRequest 的运行时边界。
+ * @phpstan-import-type DeleteConversationOperationRequest from ApiTypes
+ * @phpstan-import-type DeleteConversationOperationResponse from ApiTypes
  * @phpstan-import-type DeleteConversationLabelOperationRequest from ApiTypes
  * @phpstan-import-type DeleteConversationLabelOperationResponse from ApiTypes
  * @phpstan-import-type GetConversationOperationRequest from ApiTypes
@@ -50,6 +52,19 @@ final readonly class ConversationsApi
 {
     public function __construct(private UnifyPortDeviceClient $client)
     {
+    }
+
+    /**
+     * 删除会话
+     *
+     * @param DeleteConversationOperationRequest|OperationRequest $request
+     * @return ApiResult<DeleteConversationOperationResponse>
+     */
+    public function deleteConversation(
+        array|OperationRequest $request,
+        ?RequestExecutionOptions $execution = null,
+    ): ApiResult {
+        return $this->client->deleteConversation($request, $execution);
     }
 
     /**

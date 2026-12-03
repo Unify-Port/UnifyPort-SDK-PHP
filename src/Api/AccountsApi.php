@@ -29,6 +29,8 @@ use UnifyPort\Sdk\UnifyPortDeviceClient;
  * @phpstan-import-type ListAccountsOperationResponse from ApiTypes
  * @phpstan-import-type UpdateAccountOperationRequest from ApiTypes
  * @phpstan-import-type UpdateAccountOperationResponse from ApiTypes
+ * @phpstan-import-type UpdateAccountProfileOperationRequest from ApiTypes
+ * @phpstan-import-type UpdateAccountProfileOperationResponse from ApiTypes
  */
 final readonly class AccountsApi
 {
@@ -112,5 +114,18 @@ final readonly class AccountsApi
         ?RequestExecutionOptions $execution = null,
     ): ApiResult {
         return $this->client->updateAccount($request, $execution);
+    }
+
+    /**
+     * 修改渠道账号本人资料
+     *
+     * @param UpdateAccountProfileOperationRequest|OperationRequest $request
+     * @return ApiResult<UpdateAccountProfileOperationResponse>
+     */
+    public function updateAccountProfile(
+        array|OperationRequest $request,
+        ?RequestExecutionOptions $execution = null,
+    ): ApiResult {
+        return $this->client->updateAccountProfile($request, $execution);
     }
 }

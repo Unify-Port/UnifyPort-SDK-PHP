@@ -6,11 +6,11 @@
 
 | Item | Baseline |
 | --- | --- |
-| Node package | `@unifyport/sdk-node` `0.4.0` |
-| Public Node commit | `ce60499d7169c860ed3f64a686e04bff44316f35` |
-| Contract SHA-256 | `8190a34dc8ed60476f79e00b37d9dea418082886724ee6d64efa389f440adffc` |
-| Operations | 78 |
-| Component schemas | 225 |
+| Node package | `@unifyport/sdk-node` `0.6.0` |
+| Public Node commit | `e63d3345ec530329ef368e833bc55d0c9e7385f9` |
+| Contract SHA-256 | `58fa939f26be37b12eaf34b8772bfc66c90a9bfcf7bdd568b9d286f9d24d8afb` |
+| Operations | 80 |
+| Component schemas | 245 |
 | Resource tags | 13 |
 
 `parity/source.json` stores the source baseline. `parity/manifest.json` is generated and contains every operation's method, path, tag, parameters, request-body requirement, retry flag, mutability, secret input/output flags, and MCP classification.
@@ -22,10 +22,10 @@ The baseline kind is `approved-source`. The package version above is source meta
 | Node SDK | PHP SDK | Status |
 | --- | --- | --- |
 | `contracts/device.openapi.yaml` | `contracts/device.openapi.yaml` | Exact public snapshot |
-| `UnifyPortDeviceClient` | `UnifyPortDeviceClient` | 78 identical operationId methods |
-| generated `schema.ts` | generated `SchemaCatalog` + `ApiTypes` | All 225 schemas traceable; directional PHPStan aliases generated |
+| `UnifyPortDeviceClient` | `UnifyPortDeviceClient` | 80 identical operationId methods |
+| generated `schema.ts` | generated `SchemaCatalog` + `ApiTypes` | All 245 schemas traceable; directional PHPStan aliases generated |
 | generated `operation-catalog.ts` | generated `OperationCatalog` | Method/path/policy aligned |
-| generated flat client | generated client trait + 13 tag API modules | 78 operationId/method/path mappings exact; modules are PHP delegates |
+| generated flat client | generated client trait + 13 tag API modules | 80 operationId/method/path mappings exact; modules are PHP delegates |
 | `DeviceClientConfig` | `ClientConfig` | Same core values/defaults; PSR dependencies explicit |
 | `RetryConfig` | `RetryConfig` | Same defaults and hard limits |
 | `RequestExecutionOptions` | `RequestExecutionOptions` | timeout and retry tightening aligned; no AbortSignal |
@@ -43,10 +43,10 @@ The baseline kind is `approved-source`. The package version above is source meta
 | Workspace | 2 | `WorkspaceApi` |
 | API Keys | 4 | `ApiKeysApi` |
 | Providers | 1 | `ProvidersApi` |
-| Accounts | 6 | `AccountsApi` |
+| Accounts | 7 | `AccountsApi` |
 | Account Auth | 11 | `AccountAuthApi` |
 | Account Runtime | 4 | `AccountRuntimeApi` |
-| Conversations | 14 | `ConversationsApi` |
+| Conversations | 15 | `ConversationsApi` |
 | Contacts | 8 | `ContactsApi` |
 | Groups | 10 | `GroupsApi` |
 | Messages | 5 | `MessagesApi` |

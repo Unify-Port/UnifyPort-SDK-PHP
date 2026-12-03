@@ -56,6 +56,18 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type AccountOperationOutput array{ operation_id: string, kind: 'QUOTE'|'CREATE'|'DELETE'|'COMPENSATE',
  *     state: 'QUOTED'|'CONSUMED'|'EXPIRED'|'PENDING'|'PROCESSING'|'SUCCEEDED'|'FAILED'|'REVIEW',
  *     account_id?: string, last_error_code?: string}
+ * @phpstan-type AccountProfileFieldResultsInput array{ display_name: AccountProfileFieldStatusInput,
+ *     avatar_url: AccountProfileFieldStatusInput}
+ * @phpstan-type AccountProfileFieldResultsOutput array{ display_name: AccountProfileFieldStatusOutput,
+ *     avatar_url: AccountProfileFieldStatusOutput}
+ * @phpstan-type AccountProfileFieldStatusInput 'sent'|'confirmed'|'rejected'|'not_ready'|'unsupported'|'unknown'|'not_attempted'
+ * @phpstan-type AccountProfileFieldStatusOutput 'sent'|'confirmed'|'rejected'|'not_ready'|'unsupported'|'unknown'|'not_attempted'
+ * @phpstan-type AccountProfileUpdateRequestInput array{ display_name?: string, avatar_url?: string}
+ * @phpstan-type AccountProfileUpdateRequestOutput array{ display_name?: string, avatar_url?: string}
+ * @phpstan-type AccountProfileUpdateResultInput (array{ status: 'sent'|'confirmed'}|array{
+ *     display_name: 'sent'|'confirmed', avatar_url: 'sent'|'confirmed'})
+ * @phpstan-type AccountProfileUpdateResultOutput (array{ status: 'sent'|'confirmed'}|array{
+ *     display_name: 'sent'|'confirmed', avatar_url: 'sent'|'confirmed'})
  * @phpstan-type AccountProfileUpdatedWebhookEventInput array{ id: string, type: 'account.profile.updated',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ account?: array{
  *     provider_account_ref?: string, ...<string, mixed>}, profile: array{ display_name: string, push_name: string,
@@ -247,18 +259,44 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type ContactNoteRequestOutput array{ contact_id: string, note: string, ...<string, mixed>}
  * @phpstan-type ContactPhoneInput array{ number: string, type?: string, ...<string, mixed>}
  * @phpstan-type ContactPhoneOutput array{ number: string, type?: string, ...<string, mixed>}
- * @phpstan-type ContactUpdateChangeInput array{ kind: 'contact_updated', source: 'address_book'|'full_sync',
- *     changed_fields: list<'address_book.full_name'|'address_book.first_name'>, changed_at?: string}
- * @phpstan-type ContactUpdateChangeOutput array{ kind: 'contact_updated', source: 'address_book'|'full_sync',
- *     changed_fields: list<'address_book.full_name'|'address_book.first_name'>, changed_at?: string}
+ * @phpstan-type ContactUpdateChangeInput array{ kind: 'contact_updated',
+ *     source: 'address_book'|'full_sync'|'push_name'|'avatar_change'|'note',
+ *     changed_fields: list<'address_book.full_name'|'address_book.first_name'|'push_name'|'avatar_url'|'note'>,
+ *     changed_at?: string}
+ * @phpstan-type ContactUpdateChangeOutput array{ kind: 'contact_updated',
+ *     source: 'address_book'|'full_sync'|'push_name'|'avatar_change'|'note',
+ *     changed_fields: list<'address_book.full_name'|'address_book.first_name'|'push_name'|'avatar_url'|'note'>,
+ *     changed_at?: string}
  * @phpstan-type ContactUpdateReferenceInput array{ id: string, conversation_id?: string,
- *     address_book: ContactAddressBookInput}
+ *     address_book?: ContactAddressBookInput, push_name?: string, note?: string, avatar_url?: string}
  * @phpstan-type ContactUpdateReferenceOutput array{ id: string, conversation_id?: string,
- *     address_book: ContactAddressBookOutput}
- * @phpstan-type ContactUpdatedDataInput array{ account?: ConversationStateAccountInput,
- *     contact: ContactUpdateReferenceInput, event: ContactUpdateChangeInput}
- * @phpstan-type ContactUpdatedDataOutput array{ account?: ConversationStateAccountOutput,
- *     contact: ContactUpdateReferenceOutput, event: ContactUpdateChangeOutput}
+ *     address_book?: ContactAddressBookOutput, push_name?: string, note?: string, avatar_url?: string}
+ * @phpstan-type ContactUpdatedDataInput (array{ account?: ConversationStateAccountInput, contact: array{
+ *     id: string, conversation_id?: string, address_book: ContactAddressBookInput, push_name?: never, note?: never,
+ *     avatar_url?: never}, event: array{ kind: 'contact_updated', source: 'address_book'|'full_sync',
+ *     changed_fields: list<'address_book.full_name'|'address_book.first_name'|'push_name'|'avatar_url'|'note'>,
+ *     changed_at?: string}}|array{ account?: ConversationStateAccountInput, contact: array{ id: string,
+ *     conversation_id?: string, address_book?: never, push_name: string, note?: never, avatar_url?: never},
+ *     event: array{ kind: 'contact_updated', source: 'push_name', changed_fields: array{ 'push_name'},
+ *     changed_at?: string}}|array{ account?: ConversationStateAccountInput, contact: array{ id: string,
+ *     conversation_id?: string, address_book?: never, push_name?: never, note?: never, avatar_url: string},
+ *     event: array{ kind: 'contact_updated', source: 'avatar_change', changed_fields: array{ 'avatar_url'},
+ *     changed_at?: string}}|array{ account?: ConversationStateAccountInput, contact: array{ id: string,
+ *     conversation_id?: string, address_book?: never, push_name?: never, note: string, avatar_url?: never},
+ *     event: array{ kind: 'contact_updated', source: 'note', changed_fields: array{ 'note'}, changed_at: string}})
+ * @phpstan-type ContactUpdatedDataOutput (array{ account?: ConversationStateAccountOutput, contact: array{
+ *     id: string, conversation_id?: string, address_book: ContactAddressBookOutput, push_name?: never,
+ *     note?: never, avatar_url?: never}, event: array{ kind: 'contact_updated', source: 'address_book'|'full_sync',
+ *     changed_fields: list<'address_book.full_name'|'address_book.first_name'|'push_name'|'avatar_url'|'note'>,
+ *     changed_at?: string}}|array{ account?: ConversationStateAccountOutput, contact: array{ id: string,
+ *     conversation_id?: string, address_book?: never, push_name: string, note?: never, avatar_url?: never},
+ *     event: array{ kind: 'contact_updated', source: 'push_name', changed_fields: array{ 'push_name'},
+ *     changed_at?: string}}|array{ account?: ConversationStateAccountOutput, contact: array{ id: string,
+ *     conversation_id?: string, address_book?: never, push_name?: never, note?: never, avatar_url: string},
+ *     event: array{ kind: 'contact_updated', source: 'avatar_change', changed_fields: array{ 'avatar_url'},
+ *     changed_at?: string}}|array{ account?: ConversationStateAccountOutput, contact: array{ id: string,
+ *     conversation_id?: string, address_book?: never, push_name?: never, note: string, avatar_url?: never},
+ *     event: array{ kind: 'contact_updated', source: 'note', changed_fields: array{ 'note'}, changed_at: string}})
  * @phpstan-type ContactUpdatedWebhookEventInput array{ id: string, type: 'contact.updated',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: ContactUpdatedDataInput,
  *     ...<string, mixed>}
@@ -269,12 +307,12 @@ namespace UnifyPort\Sdk\Generated;
  *     username?: string, avatar_url: string, description?: string, last_message_at?: string,
  *     last_message_text?: string, unread_count: int, members_count?: int, subscribers_count?: int, is_pinned: bool,
  *     is_muted: bool, created_at?: string, extra?: array{ is_announcement_group?: bool, ...<string, mixed>},
- *     ...<string, mixed>}
+ *     history_cursor?: string, ...<string, mixed>}
  * @phpstan-type ConversationOutput array{ conversation_id: string, type: ConversationTypeOutput, title: string,
  *     username?: string, avatar_url: string, description?: string, last_message_at?: string,
  *     last_message_text?: string, unread_count: int|string, members_count?: int|string,
  *     subscribers_count?: int|string, is_pinned: bool, is_muted: bool, created_at?: string, extra?: array{
- *     is_announcement_group?: bool, ...<string, mixed>}, ...<string, mixed>}
+ *     is_announcement_group?: bool, ...<string, mixed>}, history_cursor?: string, ...<string, mixed>}
  * @phpstan-type ConversationDisappearingMessagesChangeInput array{ kind: 'conversation_updated',
  *     change_type: 'disappearing_messages', changed_at?: string}
  * @phpstan-type ConversationDisappearingMessagesChangeOutput array{ kind: 'conversation_updated',
@@ -298,19 +336,21 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type ConversationHistoryAcceptedOutput array{ status: 'accepted', conversation_id: string,
  *     limit: int|string, ...<string, mixed>}
  * @phpstan-type ConversationHistoryBeforeInput array{ message_id: string, sent_at: string,
- *     direction: 'inbound'|'outbound', ...<string, mixed>}
+ *     direction: 'inbound'|'outbound', cursor?: never, ...<string, mixed>}
  * @phpstan-type ConversationHistoryBeforeOutput array{ message_id: string, sent_at: string,
- *     direction: 'inbound'|'outbound', ...<string, mixed>}
+ *     direction: 'inbound'|'outbound', cursor?: never, ...<string, mixed>}
  * @phpstan-type ConversationHistoryMessageInput array{ id?: string, type?: string, text?: string, sent_at?: string,
- *     direction?: 'inbound'|'outbound', referral?: MessageReferralInput, ...<string, mixed>}
+ *     direction?: 'inbound'|'outbound', referral?: MessageReferralInput, quoted_message?: QuotedMessageInput,
+ *     ...<string, mixed>}
  * @phpstan-type ConversationHistoryMessageOutput array{ id?: string, type?: string, text?: string,
- *     sent_at?: string, direction?: 'inbound'|'outbound', referral?: MessageReferralOutput, ...<string, mixed>}
+ *     sent_at?: string, direction?: 'inbound'|'outbound', referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, ...<string, mixed>}
  * @phpstan-type ConversationHistoryRequestInput array{ conversation_id: string,
- *     before: ConversationHistoryBeforeInput, limit?: int, ...<string, mixed>}
+ *     before: (ConversationHistoryBeforeInput|array{ cursor: string}), limit?: int, ...<string, mixed>}
  * @phpstan-type ConversationHistoryRequestOutput array{ conversation_id: string,
- *     before: ConversationHistoryBeforeOutput, limit?: int|string, ...<string, mixed>}
- * @phpstan-type ConversationHistorySourceInput array{ source: 'on_demand'}
- * @phpstan-type ConversationHistorySourceOutput array{ source: 'on_demand'}
+ *     before: (ConversationHistoryBeforeOutput|array{ cursor: string}), limit?: int|string, ...<string, mixed>}
+ * @phpstan-type ConversationHistorySourceInput array{ source: 'on_demand', has_more?: bool, next_cursor?: string}
+ * @phpstan-type ConversationHistorySourceOutput array{ source: 'on_demand', has_more?: bool, next_cursor?: string}
  * @phpstan-type ConversationHistoryWebhookEventInput array{ id: string, type: 'conversation.history',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ conversation: array{
  *     id: string, type: ConversationTypeInput, ...<string, mixed>},
@@ -362,9 +402,9 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type ConversationMuteRequestOutput array{ conversation_id: string, duration?: int|string,
  *     mute_until?: string, ...<string, mixed>}
  * @phpstan-type ConversationReadRequestInput array{ conversation_id: string, up_to_message_id?: string,
- *     up_to_message_sender_id?: string, ...<string, mixed>}
+ *     up_to_message_sender_id?: string, receipt_type?: string, ...<string, mixed>}
  * @phpstan-type ConversationReadRequestOutput array{ conversation_id: string, up_to_message_id?: string,
- *     up_to_message_sender_id?: string, ...<string, mixed>}
+ *     up_to_message_sender_id?: string, receipt_type?: string, ...<string, mixed>}
  * @phpstan-type ConversationStateAccountInput array{ provider_account_ref: string}
  * @phpstan-type ConversationStateAccountOutput array{ provider_account_ref: string}
  * @phpstan-type ConversationStateActorInput array{ id: string, type?: 'user', name?: string}
@@ -478,6 +518,10 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type GroupInviteCodeOutput array{ invite_url: string, invite_code: string, ...<string, mixed>}
  * @phpstan-type GroupInviteLinkChangeInput array{ kind: 'invite_link_changed'}
  * @phpstan-type GroupInviteLinkChangeOutput array{ kind: 'invite_link_changed'}
+ * @phpstan-type GroupInviteMessagePayloadInput array{ type: 'group_invite', group_invite: array{ group_id: string,
+ *     preview_size?: 'small'|'large'}}
+ * @phpstan-type GroupInviteMessagePayloadOutput array{ type: 'group_invite', group_invite: array{ group_id: string,
+ *     preview_size?: 'small'|'large'}}
  * @phpstan-type GroupJoinApprovalModeRequestInput array{ group_id: string, enabled: bool, ...<string, mixed>}
  * @phpstan-type GroupJoinApprovalModeRequestOutput array{ group_id: string, enabled: bool, ...<string, mixed>}
  * @phpstan-type GroupJoinRequestInput array{ id: string, phone?: string, lid?: string, requested_at?: string,
@@ -532,18 +576,20 @@ namespace UnifyPort\Sdk\Generated;
  *     type?: 'member', id: string, ...<string, mixed>}|array{ type: 'all', id?: never, ...<string, mixed>})
  * @phpstan-type MentionOutput (array{ type?: 'member'|'all', id?: string, ...<string, mixed>})&(array{
  *     type?: 'member', id: string, ...<string, mixed>}|array{ type: 'all', id?: never, ...<string, mixed>})
- * @phpstan-type MessageCommerceInput (array{ id?: string, referral?: MessageReferralInput, type: 'product',
- *     product: array{ id?: string, title?: string, description?: string, url?: string, image_url?: string,
- *     price?: array{ amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type: 'order', product?: never, order: array{ id?: string, title?: string,
- *     item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{
- *     amount?: string, currency?: string}}, ...<string, mixed>})
- * @phpstan-type MessageCommerceOutput (array{ id?: string, referral?: MessageReferralOutput, type: 'product',
- *     product: array{ id?: string, title?: string, description?: string, url?: string, image_url?: string,
- *     price?: array{ amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'order', product?: never, order: array{ id?: string, title?: string,
- *     item_count?: int|string, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{
- *     amount?: string, currency?: string}}, ...<string, mixed>})
+ * @phpstan-type MessageCommerceInput (array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: QuotedMessageInput, type: 'product', product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
+ *     order?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: QuotedMessageInput, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, ...<string, mixed>})
+ * @phpstan-type MessageCommerceOutput (array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, type: 'product', product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
+ *     order?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, ...<string, mixed>})
  * @phpstan-type MessageCommerceHTTPURLInput string
  * @phpstan-type MessageCommerceHTTPURLOutput string
  * @phpstan-type MessageCommerceHistoryWebhookEventInput array{ id: string, type: 'conversation.history',
@@ -553,23 +599,30 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'order', product?: never, order: array{ id?: string, title?: string, item_count?: int,
- *     status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{ amount?: string,
- *     currency?: string}}, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, ...<string, mixed>}), messages: list<MessageWithOptionalCommerceInput>, ...<string, mixed>},
- *     ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never, ...<string,
+ *     mixed>}), messages: list<MessageWithOptionalCommerceInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageCommerceHistoryWebhookEventOutput array{ id: string, type: 'conversation.history',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message?: (array{
  *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -577,21 +630,29 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
+ *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'order', product?: never, order: array{ id?: string, title?: string, item_count?: int|string,
- *     status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{ amount?: string,
- *     currency?: string}}, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never,
  *     order?: never, ...<string, mixed>}), messages: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>},
  *     ...<string, mixed>}
  * @phpstan-type MessageCommerceMoneyInput array{ amount?: string, currency?: string}
@@ -603,40 +664,56 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, ...<string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product: never, order: never, ...<string,
  *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'order', product: never, order: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: never,
  *     order: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: never, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: never, ...<string, mixed>}), messages?: list<MessageWithOptionalCommerceInput>, ...<string, mixed>},
- *     ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: never, order?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: never, ...<string,
+ *     mixed>}), messages?: list<MessageWithOptionalCommerceInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageCommerceReceivedWebhookEventOutput array{ id: string, type: 'message.received',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -644,40 +721,56 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, ...<string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product: never, order: never, ...<string,
  *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'order', product: never, order: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: never,
  *     order: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
  *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
  *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: never, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: never,
+ *     order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: never, ...<string, mixed>}), messages?: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>},
- *     ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: never, ...<string,
+ *     mixed>}), messages?: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageCommerceUpdatedWebhookEventInput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -685,40 +778,56 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, ...<string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product: never, order: never, ...<string,
  *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'order', product: never, order: never, ...<string, mixed>}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: never,
  *     order: never, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
- *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: never, order?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{ id: string, referral?: array{
  *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: never, ...<string, mixed>}), messages?: list<MessageWithOptionalCommerceInput>, ...<string, mixed>},
- *     ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: never, order?: never,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: never, ...<string,
+ *     mixed>}), messages?: list<MessageWithOptionalCommerceInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageCommerceUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -726,40 +835,56 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, ...<string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product: never, order: never, ...<string,
  *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'order', product: never, order: never, ...<string, mixed>}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: never,
  *     order: never, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
  *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: never, order?: never, ...<string, mixed>}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: never,
+ *     order?: never, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: never, ...<string, mixed>}), messages?: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>},
- *     ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: never, ...<string,
+ *     mixed>}), messages?: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageCommerceWebhookEventInput array{ id: string,
  *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameInput,
  *     account_id: string, occurred_at: string, data: array{ message?: (array{ id?: string, referral?: array{
@@ -767,23 +892,31 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{ id?: string,
  *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type?: mixed, product?: never, order?: never, ...<string, mixed>}),
- *     messages?: list<MessageWithOptionalCommerceInput>, ...<string, mixed>}, ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never, ...<string,
+ *     mixed>}), messages?: list<MessageWithOptionalCommerceInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageCommerceWebhookEventOutput array{ id: string,
  *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
  *     account_id: string, occurred_at: string, data: array{ message?: (array{ id?: string, referral?: array{
@@ -791,23 +924,32 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, ...<string, mixed>}|array{
  *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
  *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type?: mixed, product?: never, order?: never, ...<string, mixed>}),
- *     messages?: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>}, ...<string, mixed>}
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never,
+ *     order?: never, ...<string, mixed>}), messages?: list<MessageWithOptionalCommerceOutput>, ...<string, mixed>},
+ *     ...<string, mixed>}
  * @phpstan-type MessageContactCardsInput array{ id?: string, type?: 'contact',
  *     contacts: list<ReceivedContactCardInput>, ...<string, mixed>}&(array{ text: string, contacts?: mixed,
  *     ...<string, mixed>}|array{ id: string, text?: never, reply_token?: never, type: 'contact', ...<string,
@@ -826,26 +968,30 @@ namespace UnifyPort\Sdk\Generated;
  *     ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageContactCardsReceivedWebhookEventInput array{ id: string, type: 'message.received',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: (array{
- *     id?: string, referral?: MessageReferralInput, type?: 'contact', contacts: list<ReceivedContactCardInput>,
- *     text: string, ...<string, mixed>}|array{ id: string, referral?: MessageReferralInput, type: 'contact',
+ *     id?: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type?: 'contact',
+ *     contacts: list<ReceivedContactCardInput>, text: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'contact',
  *     contacts: list<ReceivedContactCardInput>, text?: never, reply_token?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageContactCardsReceivedWebhookEventOutput array{ id: string, type: 'message.received',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
- *     id?: string, referral?: MessageReferralOutput, type?: 'contact', contacts: list<ReceivedContactCardOutput>,
- *     text: string, ...<string, mixed>}|array{ id: string, referral?: MessageReferralOutput, type: 'contact',
+ *     id?: string, referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type?: 'contact',
+ *     contacts: list<ReceivedContactCardOutput>, text: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'contact',
  *     contacts: list<ReceivedContactCardOutput>, text?: never, reply_token?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageContactCardsUpdatedWebhookEventInput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: (array{
- *     id: string, referral?: MessageReferralInput, type?: 'contact', contacts: list<ReceivedContactCardInput>,
- *     text: string, ...<string, mixed>}|array{ id: string, referral?: MessageReferralInput, type: 'contact',
+ *     id: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type?: 'contact',
+ *     contacts: list<ReceivedContactCardInput>, text: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'contact',
  *     contacts: list<ReceivedContactCardInput>, text?: never, reply_token?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageContactCardsUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
- *     id: string, referral?: MessageReferralOutput, type?: 'contact', contacts: list<ReceivedContactCardOutput>,
- *     text: string, ...<string, mixed>}|array{ id: string, referral?: MessageReferralOutput, type: 'contact',
+ *     id: string, referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type?: 'contact',
+ *     contacts: list<ReceivedContactCardOutput>, text: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'contact',
  *     contacts: list<ReceivedContactCardOutput>, text?: never, reply_token?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageEditRequestInput array{ account_id: string, conversation_id: string, message_id: string,
@@ -900,20 +1046,9 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
- *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int,
- *     duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string, expired?: bool}}),
- *     body?: string, footer?: string, buttons?: list<MessageInteractiveButtonInput>}|array{
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -926,7 +1061,21 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
  *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -1045,27 +1194,35 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never,
  *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
@@ -1073,8 +1230,11 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, ...<string, mixed>}),
  *     messages: list<MessageWithOptionalInteractiveInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveHistoryWebhookEventOutput array{ id: string, type: 'conversation.history',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message?: (array{
@@ -1083,21 +1243,23 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{
+ *     width?: int|string, height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
+ *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
  *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
  *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -1239,8 +1401,11 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
@@ -1252,52 +1417,62 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
  *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, ...<string, mixed>}),
  *     messages: list<MessageWithOptionalInteractiveOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveMessageInput (array{ id?: string, referral?: MessageReferralInput,
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
- *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int,
- *     duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     quoted_message?: QuotedMessageInput, type: 'interactive', interactive: (array{ kind: 'buttons'|'template',
+ *     header: (array{ type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never,
+ *     attachment: never}|array{ type: 'video', text: never, attachment: never}|array{ type: 'document',
+ *     text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image',
+ *     text?: never, attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string,
  *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string, expired?: bool}}),
- *     body?: string, footer?: string, buttons?: list<MessageInteractiveButtonInput>}|array{
- *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
- *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
- *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
- *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
- *     thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int,
- *     height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
  *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
  *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
  *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
  *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -1411,30 +1586,31 @@ namespace UnifyPort\Sdk\Generated;
  *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
  *     description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, ...<string, mixed>})
+ *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput,
+ *     type: 'interactive_response', interactive?: never, interactive_response: (array{
+ *     kind: 'button'|'template_button', selected_id: string, selected_index?: int, title?: string}|array{
+ *     kind: 'button'|'template_button', selected_id: string, selected_index: int, title?: string}|array{
+ *     kind: 'button'|'template_button', selected_id: string, selected_index?: int, title: string}|array{
+ *     kind: 'button'|'template_button', selected_id?: string, selected_index: int, title?: string}|array{
+ *     kind: 'button'|'template_button', selected_id?: string, selected_index: int, title: string}|array{
+ *     kind: 'button'|'template_button', selected_id?: string, selected_index?: int, title: string}),
+ *     product?: never, order?: never, ...<string, mixed>})
  * @phpstan-type MessageInteractiveMessageOutput (array{ id?: string, referral?: MessageReferralOutput,
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
- *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     quoted_message?: QuotedMessageOutput, type: 'interactive', interactive: (array{ kind: 'buttons'|'template',
+ *     header: (array{ type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never,
+ *     attachment: never}|array{ type: 'video', text: never, attachment: never}|array{ type: 'document',
+ *     text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image',
+ *     text?: never, attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string,
  *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
  *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
+ *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -1572,14 +1748,14 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
  *     order?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
- *     type: 'interactive_response', interactive?: never, interactive_response: (array{
- *     kind: 'button'|'template_button', selected_id: string, selected_index?: int|string, title?: string}|array{
- *     kind: 'button'|'template_button', selected_id: string, selected_index: int|string, title?: string}|array{
- *     kind: 'button'|'template_button', selected_id: string, selected_index?: int|string, title: string}|array{
- *     kind: 'button'|'template_button', selected_id?: string, selected_index: int|string, title?: string}|array{
- *     kind: 'button'|'template_button', selected_id?: string, selected_index: int|string, title: string}|array{
- *     kind: 'button'|'template_button', selected_id?: string, selected_index?: int|string, title: string}),
- *     product?: never, order?: never, ...<string, mixed>})
+ *     quoted_message?: QuotedMessageOutput, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index?: int|string, title: string}), product?: never, order?: never, ...<string, mixed>})
  * @phpstan-type MessageInteractiveReceivedWebhookEventInput array{ id: string, type: 'message.received',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -1587,20 +1763,9 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
- *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int,
- *     duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string, expired?: bool}}),
- *     body?: string, footer?: string, buttons?: list<MessageInteractiveButtonInput>}|array{
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -1613,7 +1778,21 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
  *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -1802,65 +1981,90 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive: never, interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: never, interactive_response: never, product?: never, order?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: never, order?: never, interactive: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: never, order?: never, interactive?: never, interactive_response: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product?: never, order: never, interactive: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product?: never, order: never, interactive?: never, interactive_response: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', product?: never, order?: never, interactive: never, interactive_response?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     product?: never, order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', product?: never, order?: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', product?: never,
+ *     order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalInteractiveInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveReceivedWebhookEventOutput array{ id: string, type: 'message.received',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
@@ -1869,21 +2073,23 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{
+ *     width?: int|string, height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
+ *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
  *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
  *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -2100,21 +2306,29 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive: never, interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: never, interactive_response: never, product?: never, order?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id: string,
@@ -2127,38 +2341,55 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: never, order?: never, interactive: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: never, order?: never, interactive?: never, interactive_response: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product?: never, order: never, interactive: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product?: never, order: never, interactive?: never, interactive_response: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', product?: never, order?: never, interactive: never, interactive_response?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never,
+ *     order?: never, interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     product?: never, order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', product?: never, order?: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', product?: never,
+ *     order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalInteractiveOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveResponseInput (array{ kind: 'button'|'template_button', selected_id?: string,
  *     selected_index?: int, title?: string})&(array{ selected_id: string, ...<string, mixed>}|array{
@@ -2173,20 +2404,9 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
- *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int,
- *     duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string, expired?: bool}}),
- *     body?: string, footer?: string, buttons?: list<MessageInteractiveButtonInput>}|array{
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -2199,7 +2419,21 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
  *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -2388,64 +2622,90 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive: never, interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{
- *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: never, interactive_response: never, product?: never, order?: never,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, ...<string, mixed>}|array{ id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id: string,
  *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
- *     order?: never, interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id: string,
  *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
- *     order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive', product?: never,
- *     order?: never, interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     product?: never, order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', product?: never, order?: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', product?: never,
+ *     order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalInteractiveInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
@@ -2454,21 +2714,23 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{
+ *     width?: int|string, height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
+ *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
  *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
  *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -2685,21 +2947,29 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive: never, interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{
- *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: never, interactive_response: never, product?: never, order?: never,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: never,
+ *     interactive_response: never, product?: never, order?: never, ...<string, mixed>}|array{ id: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id: string,
@@ -2712,38 +2982,55 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: never, order?: never, interactive: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: never, order?: never, interactive?: never, interactive_response: never, ...<string,
- *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product?: never, order: never, interactive: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product?: never, order: never, interactive?: never, interactive_response: never, ...<string,
- *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', product?: never, order?: never, interactive: never, interactive_response?: never,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never,
+ *     order?: never, interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     product?: never, order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', product?: never, order?: never,
+ *     interactive: never, interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', product?: never,
+ *     order?: never, interactive?: never, interactive_response: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalInteractiveOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveWebhookEventInput array{ id: string,
  *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameInput,
@@ -2752,20 +3039,23 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
- *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
- *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
- *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
- *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int,
+ *     height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
  *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
- *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
+ *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
+ *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'document', text?: never,
- *     attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -2898,27 +3188,35 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, ...<string, mixed>}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never,
  *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
@@ -2926,8 +3224,11 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalInteractiveInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageInteractiveWebhookEventOutput array{ id: string,
  *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
@@ -2936,22 +3237,10 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
- *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
- *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
- *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
- *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
- *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
- *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}), body?: string, footer?: string, buttons?: list<MessageInteractiveButtonOutput>}|array{
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -2965,7 +3254,22 @@ namespace UnifyPort\Sdk\Generated;
  *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -3092,8 +3396,11 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
@@ -3105,23 +3412,32 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
  *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalInteractiveOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewInput array{ url: MessageLinkPreviewHTTPURLInput, title?: string,
  *     description?: string, image_url?: string}
@@ -3136,26 +3452,32 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: MessageLinkPreviewInput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
- *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
- *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
- *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
- *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int,
+ *     height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
  *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
- *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
+ *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
+ *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'document', text?: never,
- *     attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -3288,36 +3610,48 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, link_preview?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, link_preview?: never, ...<string, mixed>}|array{
+ *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
  *     messages: list<MessageWithOptionalLinkPreviewInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewHistoryWebhookEventOutput array{ id: string, type: 'conversation.history',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message?: (array{
@@ -3326,28 +3660,19 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: MessageLinkPreviewOutput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
- *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
- *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
- *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
- *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
- *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
- *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}), body?: string, footer?: string, buttons?: list<MessageInteractiveButtonOutput>}|array{
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -3361,7 +3686,22 @@ namespace UnifyPort\Sdk\Generated;
  *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -3488,8 +3828,11 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
@@ -3501,31 +3844,42 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, link_preview?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
  *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
  *     messages: list<MessageWithOptionalLinkPreviewOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewMessageInput array{ id?: string, referral?: MessageReferralInput,
- *     type: 'link_preview', text?: string, link_preview: MessageLinkPreviewInput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, ...<string, mixed>}
+ *     quoted_message?: QuotedMessageInput, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewMessageOutput array{ id?: string, referral?: MessageReferralOutput,
- *     type: 'link_preview', text?: string, link_preview: MessageLinkPreviewOutput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, ...<string, mixed>}
+ *     quoted_message?: QuotedMessageOutput, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewReceivedWebhookEventInput array{ id: string, type: 'message.received',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -3533,41 +3887,55 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: array{ url: string, title?: (''|string),
- *     description?: (''|string), image_url?: string}, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', text?: string,
+ *     link_preview: array{ url: string, title?: (''|string), description?: (''|string), image_url?: string},
+ *     product?: never, order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{
+ *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive: never,
  *     interactive_response?: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
  *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive?: never, interactive_response: never, product?: never, order?: never,
- *     link_preview: never, text?: string, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', product?: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive?: never,
+ *     interactive_response: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', product?: never,
  *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}), messages?: list<MessageWithOptionalLinkPreviewInput>, ...<string, mixed>}, ...<string,
  *     mixed>}
@@ -3578,41 +3946,56 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: array{ url: string, title?: (''|string),
- *     description?: (''|string), image_url?: string}, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', text?: string,
+ *     link_preview: array{ url: string, title?: (''|string), description?: (''|string), image_url?: string},
+ *     product?: never, order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{
+ *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive: never,
  *     interactive_response?: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
  *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive?: never, interactive_response: never, product?: never, order?: never,
- *     link_preview: never, text?: string, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive?: never,
+ *     interactive_response: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never,
  *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
- *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', product?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', product?: never,
  *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}), messages?: list<MessageWithOptionalLinkPreviewOutput>, ...<string, mixed>}, ...<string,
  *     mixed>}
@@ -3629,85 +4012,114 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: array{ url: string, title?: (''|string),
- *     description?: (''|string), image_url?: string}, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, text?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', text?: string,
+ *     link_preview: array{ url: string, title?: (''|string), description?: (''|string), image_url?: string},
+ *     product?: never, order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{
+ *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, text?: string,
  *     link_preview: never, product?: never, order?: never, interactive?: never, interactive_response?: never,
  *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive: never,
  *     interactive_response?: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
  *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive: never, interactive_response?: never, product?: never, order?: never,
- *     link_preview?: never, text?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive: never,
+ *     interactive_response?: never, product?: never, order?: never, link_preview?: never, text?: string,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive?: never,
  *     interactive_response: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
  *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive?: never, interactive_response: never, product?: never, order?: never,
- *     link_preview?: never, text?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive?: never,
+ *     interactive_response: never, product?: never, order?: never, link_preview?: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response?: never, link_preview: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', product?: never,
  *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, text?: string,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive?: never, interactive_response?: never, link_preview?: never, text?: string,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'text', product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, text?: string,
- *     ...<string, mixed>}), messages?: list<MessageWithOptionalLinkPreviewInput>, ...<string, mixed>}, ...<string,
- *     mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'text', product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, text?: string, ...<string, mixed>}),
+ *     messages?: list<MessageWithOptionalLinkPreviewInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -3715,85 +4127,116 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: array{ url: string, title?: (''|string),
- *     description?: (''|string), image_url?: string}, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, text?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', text?: string,
+ *     link_preview: array{ url: string, title?: (''|string), description?: (''|string), image_url?: string},
+ *     product?: never, order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{
+ *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, text?: string,
  *     link_preview: never, product?: never, order?: never, interactive?: never, interactive_response?: never,
  *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive: never,
  *     interactive_response?: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
  *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive: never, interactive_response?: never, product?: never, order?: never,
- *     link_preview?: never, text?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive: never,
+ *     interactive_response?: never, product?: never, order?: never, link_preview?: never, text?: string,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive?: never,
  *     interactive_response: never, product?: never, order?: never, link_preview: never, text?: string, ...<string,
  *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
  *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive?: never, interactive_response: never, product?: never, order?: never,
- *     link_preview?: never, text?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive?: never,
+ *     interactive_response: never, product?: never, order?: never, link_preview?: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never,
  *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, text?: string,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never,
  *     order: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: never, interactive?: never, interactive_response?: never, link_preview?: never, text?: string,
- *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', product?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, text?: string, ...<string,
+ *     mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', product?: never,
  *     order?: never, interactive?: never, interactive_response?: never, link_preview: never, text?: string,
  *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
  *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'text', product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, text?: string,
- *     ...<string, mixed>}), messages?: list<MessageWithOptionalLinkPreviewOutput>, ...<string, mixed>}, ...<string,
- *     mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'text', product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, text?: string, ...<string, mixed>}),
+ *     messages?: list<MessageWithOptionalLinkPreviewOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewWebhookEventInput array{ id: string,
  *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameInput,
  *     account_id: string, occurred_at: string, data: array{ message?: (array{ id?: string, referral?: array{
@@ -3801,27 +4244,33 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', text?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', text?: string,
  *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
  *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
  *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
- *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
- *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
- *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
- *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int,
+ *     height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
  *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
- *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
+ *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
+ *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'document', text?: never,
- *     attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -3954,36 +4403,48 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, link_preview?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, link_preview?: never, ...<string, mixed>}|array{
+ *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalLinkPreviewInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLinkPreviewWebhookEventOutput array{ id: string,
  *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
@@ -3992,29 +4453,20 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', text?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', text?: string,
  *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
  *     interactive_response?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
  *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
- *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
- *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
- *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
- *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
- *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
- *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}), body?: string, footer?: string, buttons?: list<MessageInteractiveButtonOutput>}|array{
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -4028,7 +4480,22 @@ namespace UnifyPort\Sdk\Generated;
  *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -4155,8 +4622,11 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
@@ -4168,24 +4638,33 @@ namespace UnifyPort\Sdk\Generated;
  *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, link_preview?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: array{
  *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type?: mixed, product?: never,
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalLinkPreviewOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLiveLocationInput array{ id: string, type: 'live_location', text?: never, latitude?: never,
  *     longitude?: never, location?: never, duration_seconds?: never, ended_at?: never, reply_token?: never,
@@ -4203,28 +4682,28 @@ namespace UnifyPort\Sdk\Generated;
  *     ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLiveLocationReceivedWebhookEventInput array{ id: string, type: 'message.received',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id: string, referral?: MessageReferralInput, type: 'live_location', text?: never, latitude?: never,
- *     longitude?: never, location?: never, duration_seconds?: never, ended_at?: never, reply_token?: never,
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string,
- *     mixed>}
+ *     id: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'live_location',
+ *     text?: never, latitude?: never, longitude?: never, location?: never, duration_seconds?: never,
+ *     ended_at?: never, reply_token?: never, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLiveLocationReceivedWebhookEventOutput array{ id: string, type: 'message.received',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id: string, referral?: MessageReferralOutput, type: 'live_location', text?: never, latitude?: never,
- *     longitude?: never, location?: never, duration_seconds?: never, ended_at?: never, reply_token?: never,
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string,
- *     mixed>}
+ *     id: string, referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'live_location',
+ *     text?: never, latitude?: never, longitude?: never, location?: never, duration_seconds?: never,
+ *     ended_at?: never, reply_token?: never, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLiveLocationUpdatedWebhookEventInput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id: string, referral?: MessageReferralInput, type: 'live_location', text?: never, latitude?: never,
- *     longitude?: never, location?: never, duration_seconds?: never, ended_at?: never, reply_token?: never,
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string,
- *     mixed>}
+ *     id: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'live_location',
+ *     text?: never, latitude?: never, longitude?: never, location?: never, duration_seconds?: never,
+ *     ended_at?: never, reply_token?: never, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageLiveLocationUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id: string, referral?: MessageReferralOutput, type: 'live_location', text?: never, latitude?: never,
- *     longitude?: never, location?: never, duration_seconds?: never, ended_at?: never, reply_token?: never,
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string,
- *     mixed>}
+ *     id: string, referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'live_location',
+ *     text?: never, latitude?: never, longitude?: never, location?: never, duration_seconds?: never,
+ *     ended_at?: never, reply_token?: never, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessageOrderInput array{ id?: string, title?: string, item_count?: int,
  *     status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: MessageCommerceHTTPURLInput,
  *     total?: MessageCommerceMoneyInput}
@@ -4241,7 +4720,8 @@ namespace UnifyPort\Sdk\Generated;
  *     link_preview: SendMessageLinkPreviewInput}|array{ type: 'poll', poll: SendMessagePollInput}|array{
  *     type: 'sticker', url: string, file_url?: string, file_key?: string}|array{ type: 'sticker', url?: string,
  *     file_url: string, file_key?: string}|array{ type: 'sticker', url?: string, file_url?: string,
- *     file_key: string})
+ *     file_key: string}|array{ type: 'group_invite', group_invite: array{ group_id: string,
+ *     preview_size?: 'small'|'large'}})
  * @phpstan-type MessagePayloadOutput (array{ type: 'text', text: string, caption?: string, ...<string,
  *     mixed>}|array{ type: 'image'|'video'|'audio'|'document'|'file', url: string, file_url?: string,
  *     file_key?: string, caption?: string, ...<string, mixed>}|array{
@@ -4252,7 +4732,24 @@ namespace UnifyPort\Sdk\Generated;
  *     link_preview: SendMessageLinkPreviewOutput}|array{ type: 'poll', poll: SendMessagePollOutput}|array{
  *     type: 'sticker', url: string, file_url?: string, file_key?: string}|array{ type: 'sticker', url?: string,
  *     file_url: string, file_key?: string}|array{ type: 'sticker', url?: string, file_url?: string,
- *     file_key: string})
+ *     file_key: string}|array{ type: 'group_invite', group_invite: array{ group_id: string,
+ *     preview_size?: 'small'|'large'}})
+ * @phpstan-type MessagePaymentInput array{ kind: 'review_and_pay'|'payment_info', currency?: string,
+ *     reference_id?: string, total_amount?: array{ value: int, offset: int}, pix_static_code: array{ key: string,
+ *     merchant_name?: string, key_type?: string}, order?: array{ status: string}}
+ * @phpstan-type MessagePaymentOutput array{ kind: 'review_and_pay'|'payment_info', currency?: string,
+ *     reference_id?: string, total_amount?: array{ value: int|string, offset: int|string}, pix_static_code: array{
+ *     key: string, merchant_name?: string, key_type?: string}, order?: array{ status: string}}
+ * @phpstan-type MessagePaymentReceivedWebhookEventInput array{ id: string, type: 'message.received',
+ *     provider: 'whatsapp', account_id: string, occurred_at: string, data: array{ message: array{ id: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'payment',
+ *     payment: MessagePaymentInput, text: string, reply_token?: never, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessagePaymentReceivedWebhookEventOutput array{ id: string, type: 'message.received',
+ *     provider: 'whatsapp', account_id: string, occurred_at: string, data: array{ message: array{ id: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'payment',
+ *     payment: MessagePaymentOutput, text: string, reply_token?: never, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessagePinChangeInput array{ kind: 'message_updated', change_type: 'message_pin',
  *     changed_at?: string}
  * @phpstan-type MessagePinChangeOutput array{ kind: 'message_updated', change_type: 'message_pin',
@@ -4290,34 +4787,29 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'poll', poll: MessagePollInput, direction?: 'inbound'|'outbound', sent_at?: string,
- *     sender?: ConversationStateActorInput, mentions?: list<MentionInput>, reply_to_message_id?: string}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: MessageLinkPreviewInput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
- *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int,
- *     duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string, expired?: bool}}),
- *     body?: string, footer?: string, buttons?: list<MessageInteractiveButtonInput>}|array{
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'poll', poll: MessagePollInput,
+ *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
+ *     mentions?: list<MentionInput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -4330,7 +4822,21 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
  *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
  *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -4449,39 +4955,50 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int, title: string}), product?: never, order?: never, link_preview?: never, poll?: never,
- *     poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, link_preview?: never, poll?: never, poll_vote?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, link_preview?: never,
+ *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
  *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
  *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
  *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type?: mixed, product?: never, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}),
- *     messages: list<MessageWithOptionalPollInput>, ...<string, mixed>}, ...<string, mixed>}
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never,
+ *     ...<string, mixed>}), messages: list<MessageWithOptionalPollInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessagePollHistoryWebhookEventOutput array{ id: string, type: 'conversation.history',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message?: (array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -4489,35 +5006,43 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'poll', poll: MessagePollOutput, direction?: 'inbound'|'outbound', sent_at?: string,
- *     sender?: ConversationStateActorOutput, mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{
- *     id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'link_preview', text?: string, link_preview: MessageLinkPreviewOutput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'poll', poll: MessagePollOutput,
+ *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
+ *     mentions?: list<MentionOutput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{
+ *     width?: int|string, height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
+ *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
  *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
  *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
  *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
  *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
  *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
  *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
@@ -4659,8 +5184,11 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
- *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
@@ -4672,16 +5200,22 @@ namespace UnifyPort\Sdk\Generated;
  *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, link_preview?: never,
+ *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
  *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
  *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
  *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
@@ -4689,15 +5223,24 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type?: mixed, product?: never, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}),
- *     messages: list<MessageWithOptionalPollOutput>, ...<string, mixed>}, ...<string, mixed>}
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never,
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll?: never,
+ *     poll_vote?: never, ...<string, mixed>}), messages: list<MessageWithOptionalPollOutput>, ...<string, mixed>},
+ *     ...<string, mixed>}
  * @phpstan-type MessagePollMessageInput array{ id: string, type: 'poll', poll: MessagePollInput,
  *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
- *     mentions?: list<MentionInput>, reply_to_message_id?: string, referral?: MessageReferralInput}
+ *     mentions?: list<MentionInput>, reply_to_message_id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, ...<string, mixed>}
  * @phpstan-type MessagePollMessageOutput array{ id: string, type: 'poll', poll: MessagePollOutput,
  *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
- *     mentions?: list<MentionOutput>, reply_to_message_id?: string, referral?: MessageReferralOutput}
+ *     mentions?: list<MentionOutput>, reply_to_message_id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, ...<string, mixed>}
  * @phpstan-type MessagePollOptionInput array{ id: string, title: string}
  * @phpstan-type MessagePollOptionOutput array{ id: string, title: string}
  * @phpstan-type MessagePollReceivedWebhookEventInput array{ id: string, type: 'message.received',
@@ -4707,23 +5250,32 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'poll', poll: array{ question: string, options: list<MessagePollOptionInput>, max_selections: int},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: 'poll', poll: array{
+ *     question: string, options: list<MessagePollOptionInput>, max_selections: int},
  *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: array{ id: string, type?: 'user',
- *     name?: string}, mentions?: list<MentionInput>, reply_to_message_id?: string}|array{ id: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, text?: string,
+ *     name?: string}, mentions?: list<MentionInput>, reply_to_message_id?: string, ...<string, mixed>}|array{
+ *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, type: never, text?: string,
  *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
  *     interactive_response?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound',
  *     sent_at?: string, sender?: ConversationStateActorInput, mentions?: list<MentionInput>,
- *     reply_to_message_id?: string}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     reply_to_message_id?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive: (array{
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -4865,50 +5417,62 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
  *     link_preview?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string,
- *     sender?: ConversationStateActorInput, mentions?: list<MentionInput>, reply_to_message_id?: string}|array{
- *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, interactive?: never, interactive_response: (array{ kind: 'button'|'template_button',
- *     selected_id: string, selected_index?: int, title?: string}|array{ kind: 'button'|'template_button',
- *     selected_id: string, selected_index: int, title?: string}|array{ kind: 'button'|'template_button',
- *     selected_id: string, selected_index?: int, title: string}|array{ kind: 'button'|'template_button',
- *     selected_id?: string, selected_index: int, title?: string}|array{ kind: 'button'|'template_button',
- *     selected_id?: string, selected_index: int, title: string}|array{ kind: 'button'|'template_button',
- *     selected_id?: string, selected_index?: int, title: string}), product?: never, order?: never,
- *     link_preview?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string,
- *     sender?: ConversationStateActorInput, mentions?: list<MentionInput>, reply_to_message_id?: string}|array{
- *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll: never, poll_vote?: never,
+ *     sender?: ConversationStateActorInput, mentions?: list<MentionInput>, reply_to_message_id?: string,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, link_preview?: never, poll: never, poll_vote?: never,
  *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
- *     mentions?: list<MentionInput>, reply_to_message_id?: string}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     mentions?: list<MentionInput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll: never, poll_vote?: never,
- *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
- *     mentions?: list<MentionInput>, reply_to_message_id?: string}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'poll', product?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
  *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll: never,
  *     poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
- *     mentions?: list<MentionInput>, reply_to_message_id?: string}), messages?: list<MessageWithOptionalPollInput>,
- *     ...<string, mixed>}, ...<string, mixed>}
+ *     mentions?: list<MentionInput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: never, product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string,
+ *     sender?: ConversationStateActorInput, mentions?: list<MentionInput>, reply_to_message_id?: string,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'poll', product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, poll: never, poll_vote?: never,
+ *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
+ *     mentions?: list<MentionInput>, reply_to_message_id?: string, ...<string, mixed>}),
+ *     messages?: list<MessageWithOptionalPollInput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessagePollReceivedWebhookEventOutput array{ id: string, type: 'message.received',
  *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: (array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
@@ -4916,23 +5480,32 @@ namespace UnifyPort\Sdk\Generated;
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: 'poll', poll: array{ question: string, options: list<MessagePollOptionOutput>,
- *     max_selections: int|string}, direction?: 'inbound'|'outbound', sent_at?: string, sender?: array{ id: string,
- *     type?: 'user', name?: string}, mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: 'poll', poll: array{
+ *     question: string, options: list<MessagePollOptionOutput>, max_selections: int|string},
+ *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: array{ id: string, type?: 'user',
+ *     name?: string}, mentions?: list<MentionOutput>, reply_to_message_id?: string, ...<string, mixed>}|array{
  *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
  *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
  *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
  *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
  *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, text?: string, link_preview: MessageLinkPreviewOutput, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, poll: never, poll_vote?: never,
- *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
- *     mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type: never, text?: string,
+ *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound',
+ *     sent_at?: string, sender?: ConversationStateActorOutput, mentions?: list<MentionOutput>,
+ *     reply_to_message_id?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive: (array{
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive: (array{
  *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
  *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
  *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
@@ -5085,12 +5658,15 @@ namespace UnifyPort\Sdk\Generated;
  *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
  *     order?: never, link_preview?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound',
  *     sent_at?: string, sender?: ConversationStateActorOutput, mentions?: list<MentionOutput>,
- *     reply_to_message_id?: string}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
- *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
- *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     reply_to_message_id?: string, ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
  *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, interactive?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, interactive?: never,
  *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
@@ -5099,35 +5675,44 @@ namespace UnifyPort\Sdk\Generated;
  *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
  *     selected_index?: int|string, title: string}), product?: never, order?: never, link_preview?: never,
  *     poll: never, poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string,
- *     sender?: ConversationStateActorOutput, mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{
- *     id: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type: never, product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll: never, poll_vote?: never,
- *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
- *     mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     sender?: ConversationStateActorOutput, mentions?: list<MentionOutput>, reply_to_message_id?: string,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: never, product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll: never, poll_vote?: never,
- *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
- *     mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'poll', product?: never,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
  *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll: never,
  *     poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
- *     mentions?: list<MentionOutput>, reply_to_message_id?: string}),
+ *     mentions?: list<MentionOutput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: never, product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, poll: never, poll_vote?: never, direction?: 'inbound'|'outbound', sent_at?: string,
+ *     sender?: ConversationStateActorOutput, mentions?: list<MentionOutput>, reply_to_message_id?: string,
+ *     ...<string, mixed>}|array{ id: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'poll', product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, poll: never, poll_vote?: never,
+ *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
+ *     mentions?: list<MentionOutput>, reply_to_message_id?: string, ...<string, mixed>}),
  *     messages?: list<MessageWithOptionalPollOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type MessagePollVoteInput (array{ status: 'decoded', voter_id: string,
  *     selected_option_ids: list<string>, voted_at?: string, reason?: never, ...<string, mixed>}|array{
@@ -5158,21 +5743,897 @@ namespace UnifyPort\Sdk\Generated;
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'poll', poll: MessagePollInput,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'poll', poll: MessagePollInput,
  *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorInput,
- *     mentions?: list<MentionInput>, reply_to_message_id?: string}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     mentions?: list<MentionInput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', text?: string,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'link_preview', text?: string,
  *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
  *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
  *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
  *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
  *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
  *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int,
+ *     height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
+ *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
+ *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
+ *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, link_preview?: never, poll?: never, poll_vote?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string,
+ *     source_url?: string, title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string,
+ *     media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, link_preview?: never,
+ *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}, type?: mixed, product?: never, order?: never,
+ *     interactive?: never, interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never,
+ *     ...<string, mixed>}), messages?: list<MessageWithOptionalPollInput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessagePollWebhookEventOutput array{ id: string,
+ *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
+ *     account_id: string, occurred_at: string, data: array{ message?: (array{ id: string, referral?: array{
+ *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'poll', poll: MessagePollOutput,
+ *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
+ *     mentions?: list<MentionOutput>, reply_to_message_id?: string, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive', interactive: (array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{
+ *     width?: int|string, height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
+ *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
+ *     order?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
+ *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
+ *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index?: int|string, title: string}), product?: never, order?: never, link_preview?: never,
+ *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'product', product: array{ id?: string,
+ *     title?: string, description?: string, url?: string, image_url?: string, price?: array{ amount?: string,
+ *     currency?: string}}, order?: never, interactive?: never, interactive_response?: never, link_preview?: never,
+ *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
+ *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
+ *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
+ *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
+ *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
+ *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, quoted_message?: array{ id: string,
+ *     kind?: 'message'|'status', conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{
+ *     id: string, type?: 'user'|'bot', name?: string}, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}, type: 'order', product?: never, order: array{
+ *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
+ *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
+ *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
+ *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentOutput>}, type?: mixed, product?: never,
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll?: never,
+ *     poll_vote?: never, ...<string, mixed>}), messages?: list<MessageWithOptionalPollOutput>, ...<string, mixed>},
+ *     ...<string, mixed>}
+ * @phpstan-type MessageProductInput array{ id?: string, title?: string, description?: string,
+ *     url?: MessageCommerceHTTPURLInput, image_url?: MessageCommerceHTTPURLInput,
+ *     price?: MessageCommerceMoneyInput}
+ * @phpstan-type MessageProductOutput array{ id?: string, title?: string, description?: string,
+ *     url?: MessageCommerceHTTPURLOutput, image_url?: MessageCommerceHTTPURLOutput,
+ *     price?: MessageCommerceMoneyOutput}
+ * @phpstan-type MessageReactionRequestInput array{ account_id: string, conversation_id: string, message_id: string,
+ *     sender_id?: string, emoji?: string, ...<string, mixed>}
+ * @phpstan-type MessageReactionRequestOutput array{ account_id: string, conversation_id: string,
+ *     message_id: string, sender_id?: string, emoji?: string, ...<string, mixed>}
+ * @phpstan-type MessageReferralInput array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: MessageReferralProviderExtensionsInput}
+ * @phpstan-type MessageReferralOutput array{ source?: 'ad', source_id?: string, source_url?: string,
+ *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: MessageReferralProviderExtensionsOutput}
+ * @phpstan-type MessageReferralHistoryWebhookEventInput array{ id: string, type: 'conversation.history',
+ *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{
+ *     message?: MessageWithOptionalReferralInput, messages: list<MessageWithOptionalReferralInput>, ...<string,
+ *     mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralHistoryWebhookEventOutput array{ id: string, type: 'conversation.history',
+ *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{
+ *     message?: MessageWithOptionalReferralOutput, messages: list<MessageWithOptionalReferralOutput>, ...<string,
+ *     mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralProviderExtensionsInput array{ whatsapp: WhatsAppMessageReferralExtensionInput}
+ * @phpstan-type MessageReferralProviderExtensionsOutput array{ whatsapp: WhatsAppMessageReferralExtensionOutput}
+ * @phpstan-type MessageReferralReceivedWebhookEventInput array{ id: string, type: 'message.received',
+ *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: array{
+ *     id?: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: QuotedMessageInput, ...<string, mixed>}, messages?: list<MessageWithOptionalReferralInput>,
+ *     ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralReceivedWebhookEventOutput array{ id: string, type: 'message.received',
+ *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: array{
+ *     id?: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: QuotedMessageOutput, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralUpdatedWebhookEventInput array{ id: string, type: 'message.updated',
+ *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: array{
+ *     id: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: QuotedMessageInput, ...<string, mixed>}, messages?: list<MessageWithOptionalReferralInput>,
+ *     ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
+ *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: array{
+ *     id: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
+ *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
+ *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
+ *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
+ *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
+ *     quoted_message?: QuotedMessageOutput, ...<string, mixed>},
+ *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralWebhookEventInput array{ id: string,
+ *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameInput,
+ *     account_id: string, occurred_at: string, data: array{ message?: MessageWithOptionalReferralInput,
+ *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageReferralWebhookEventOutput array{ id: string,
+ *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
+ *     account_id: string, occurred_at: string, data: array{ message?: MessageWithOptionalReferralOutput,
+ *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type MessageRevokeRequestInput MessageTargetRequestInput
+ * @phpstan-type MessageRevokeRequestOutput MessageTargetRequestOutput
+ * @phpstan-type MessageTargetRequestInput array{ account_id: string, conversation_id: string, message_id: string,
+ *     sender_id?: string, ...<string, mixed>}
+ * @phpstan-type MessageTargetRequestOutput array{ account_id: string, conversation_id: string, message_id: string,
+ *     sender_id?: string, ...<string, mixed>}
+ * @phpstan-type MessageWithOptionalCommerceInput (MessageCommerceInput|array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type?: mixed, product?: never,
+ *     order?: never, ...<string, mixed>})
+ * @phpstan-type MessageWithOptionalCommerceOutput (MessageCommerceOutput|array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type?: mixed, product?: never,
+ *     order?: never, ...<string, mixed>})
+ * @phpstan-type MessageWithOptionalContactCardsInput array{ contacts?: list<ReceivedContactCardInput>, ...<string,
+ *     mixed>}
+ * @phpstan-type MessageWithOptionalContactCardsOutput array{ contacts?: list<ReceivedContactCardOutput>,
+ *     ...<string, mixed>}
+ * @phpstan-type MessageWithOptionalInteractiveInput (MessageInteractiveMessageInput|(array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput,
+ *     type: 'order', product?: never, order: array{ id?: string, title?: string, item_count?: int,
+ *     status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{ amount?: string,
+ *     currency?: string}}, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{
+ *     id?: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type?: mixed,
+ *     product?: never, order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}))
+ * @phpstan-type MessageWithOptionalInteractiveOutput (MessageInteractiveMessageOutput|(array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'product', product: array{
+ *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
+ *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, type?: mixed, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, ...<string, mixed>}))
+ * @phpstan-type MessageWithOptionalLinkPreviewInput (MessageLinkPreviewMessageInput|(array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'interactive',
+ *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
+ *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
+ *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
+ *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
+ *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
+ *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'document', text?: never,
+ *     attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
+ *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
+ *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
+ *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: QuotedMessageInput, type: 'interactive_response', interactive?: never,
+ *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
+ *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
+ *     title: string}), product?: never, order?: never, link_preview?: never, ...<string, mixed>}|array{
+ *     id?: string, referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'product',
+ *     product: array{ id?: string, title?: string, description?: string, url?: string, image_url?: string,
+ *     price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
+ *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'order', product?: never,
+ *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
+ *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
+ *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type?: mixed, product?: never,
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}))
+ * @phpstan-type MessageWithOptionalLinkPreviewOutput (MessageLinkPreviewMessageOutput|(array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'interactive',
+ *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
+ *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
+ *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
+ *     attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string, type: 'image',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
+ *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
+ *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}), body?: string, footer?: string, buttons?: list<MessageInteractiveButtonOutput>}|array{
+ *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
+ *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
+ *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
+ *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
+ *     thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{
+ *     width?: int|string, height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool},
+ *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
+ *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
+ *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
+ *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
+ *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
+ *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
+ *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
+ *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
+ *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
+ *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
+ *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
+ *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
+ *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
+ *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
+ *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
+ *     description?: string, expired?: bool}}), body?: string, footer?: string,
+ *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
+ *     order?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'interactive_response',
+ *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
+ *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
+ *     selected_index?: int|string, title: string}), product?: never, order?: never, link_preview?: never,
+ *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, type: 'product', product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string,
+ *     mixed>}|array{ id?: string, referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput,
+ *     type: 'order', product?: never, order: array{ id?: string, title?: string, item_count?: int|string,
+ *     status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{ amount?: string,
+ *     currency?: string}}, interactive?: never, interactive_response?: never, link_preview?: never, ...<string,
+ *     mixed>}|array{ id?: string, referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput,
+ *     type?: mixed, product?: never, order?: never, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, ...<string, mixed>}))
+ * @phpstan-type MessageWithOptionalLiveLocationInput array<string, mixed>
+ * @phpstan-type MessageWithOptionalLiveLocationOutput array<string, mixed>
+ * @phpstan-type MessageWithOptionalPollInput (MessagePollMessageInput|(array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'link_preview', text?: string,
+ *     link_preview: MessageLinkPreviewInput, product?: never, order?: never, interactive?: never,
+ *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'interactive',
  *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
  *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
  *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
@@ -5314,11 +6775,7 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
  *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'interactive_response',
  *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
@@ -5326,53 +6783,23 @@ namespace UnifyPort\Sdk\Generated;
  *     selected_index: int, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
  *     selected_index: int, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
  *     selected_index?: int, title: string}), product?: never, order?: never, link_preview?: never, poll?: never,
- *     poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
+ *     poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: QuotedMessageInput, type: 'product', product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll?: never,
+ *     poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: QuotedMessageInput, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
  *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type?: mixed, product?: never, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}),
- *     messages?: list<MessageWithOptionalPollInput>, ...<string, mixed>}, ...<string, mixed>}
- * @phpstan-type MessagePollWebhookEventOutput array{ id: string,
- *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
- *     account_id: string, occurred_at: string, data: array{ message?: (array{ id: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'poll', poll: MessagePollOutput,
- *     direction?: 'inbound'|'outbound', sent_at?: string, sender?: ConversationStateActorOutput,
- *     mentions?: list<MentionOutput>, reply_to_message_id?: string}|array{ id?: string, referral?: array{
- *     source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'link_preview', text?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type?: mixed, product?: never,
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll?: never,
+ *     poll_vote?: never, ...<string, mixed>}))
+ * @phpstan-type MessageWithOptionalPollOutput (MessagePollMessageOutput|(array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'link_preview', text?: string,
  *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
  *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive',
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'interactive',
  *     interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text', text: string,
  *     attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video', text: never,
  *     attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text', text: never,
@@ -5524,11 +6951,7 @@ namespace UnifyPort\Sdk\Generated;
  *     description?: string, expired?: bool}}), body?: string, footer?: string,
  *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
  *     order?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'interactive_response',
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'interactive_response',
  *     interactive?: never, interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
@@ -5536,811 +6959,34 @@ namespace UnifyPort\Sdk\Generated;
  *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
  *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
  *     selected_index?: int|string, title: string}), product?: never, order?: never, link_preview?: never,
- *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: array{ source?: 'ad',
- *     source_id?: string, source_url?: string, title?: string, body?: string, media_type?: 'image'|'video',
- *     thumbnail_url?: string, media_url?: string, provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string,
- *     greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string, body?: string,
- *     media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string, provider_extensions?: array{
- *     whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string, automated_greeting_message_shown?: bool,
- *     automated_greeting_message_cta_type?: string, source_app?: string, click_to_whatsapp_call?: bool,
- *     contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}}, type: 'order', product?: never,
- *     order: array{ id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     type?: mixed, product?: never, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}),
- *     messages?: list<MessageWithOptionalPollOutput>, ...<string, mixed>}, ...<string, mixed>}
- * @phpstan-type MessageProductInput array{ id?: string, title?: string, description?: string,
- *     url?: MessageCommerceHTTPURLInput, image_url?: MessageCommerceHTTPURLInput,
- *     price?: MessageCommerceMoneyInput}
- * @phpstan-type MessageProductOutput array{ id?: string, title?: string, description?: string,
- *     url?: MessageCommerceHTTPURLOutput, image_url?: MessageCommerceHTTPURLOutput,
- *     price?: MessageCommerceMoneyOutput}
- * @phpstan-type MessageReactionRequestInput array{ account_id: string, conversation_id: string, message_id: string,
- *     sender_id?: string, emoji?: string, ...<string, mixed>}
- * @phpstan-type MessageReactionRequestOutput array{ account_id: string, conversation_id: string,
- *     message_id: string, sender_id?: string, emoji?: string, ...<string, mixed>}
- * @phpstan-type MessageReferralInput array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: MessageReferralProviderExtensionsInput}
- * @phpstan-type MessageReferralOutput array{ source?: 'ad', source_id?: string, source_url?: string,
- *     title?: string, body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: MessageReferralProviderExtensionsOutput}
- * @phpstan-type MessageReferralHistoryWebhookEventInput array{ id: string, type: 'conversation.history',
- *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{
- *     message?: MessageWithOptionalReferralInput, messages: list<MessageWithOptionalReferralInput>, ...<string,
- *     mixed>}, ...<string, mixed>}
- * @phpstan-type MessageReferralHistoryWebhookEventOutput array{ id: string, type: 'conversation.history',
- *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{
- *     message?: MessageWithOptionalReferralOutput, messages: list<MessageWithOptionalReferralOutput>, ...<string,
- *     mixed>}, ...<string, mixed>}
- * @phpstan-type MessageReferralProviderExtensionsInput array{ whatsapp: WhatsAppMessageReferralExtensionInput}
- * @phpstan-type MessageReferralProviderExtensionsOutput array{ whatsapp: WhatsAppMessageReferralExtensionOutput}
- * @phpstan-type MessageReferralReceivedWebhookEventInput array{ id: string, type: 'message.received',
- *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id?: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string,
- *     mixed>}
- * @phpstan-type MessageReferralReceivedWebhookEventOutput array{ id: string, type: 'message.received',
- *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id?: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string,
- *     mixed>}
- * @phpstan-type MessageReferralUpdatedWebhookEventInput array{ id: string, type: 'message.updated',
- *     provider: ProviderNameInput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string,
- *     mixed>}
- * @phpstan-type MessageReferralUpdatedWebhookEventOutput array{ id: string, type: 'message.updated',
- *     provider: ProviderNameOutput, account_id: string, occurred_at: string, data: array{ message: array{
- *     id: string, referral: array{ source?: 'ad', source_id?: string, source_url?: string, title?: string,
- *     body?: string, media_type?: 'image'|'video', thumbnail_url?: string, media_url?: string,
- *     provider_extensions?: array{ whatsapp: array{ ctwa_clid?: string, greeting_message_body?: string,
- *     automated_greeting_message_shown?: bool, automated_greeting_message_cta_type?: string, source_app?: string,
- *     click_to_whatsapp_call?: bool, contains_auto_reply?: bool, contains_ctwa_flows_auto_reply?: bool}}},
- *     ...<string, mixed>}, messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string,
- *     mixed>}
- * @phpstan-type MessageReferralWebhookEventInput array{ id: string,
- *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameInput,
- *     account_id: string, occurred_at: string, data: array{ message?: MessageWithOptionalReferralInput,
- *     messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
- * @phpstan-type MessageReferralWebhookEventOutput array{ id: string,
- *     type: 'message.received'|'message.updated'|'conversation.history', provider: ProviderNameOutput,
- *     account_id: string, occurred_at: string, data: array{ message?: MessageWithOptionalReferralOutput,
- *     messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
- * @phpstan-type MessageRevokeRequestInput MessageTargetRequestInput
- * @phpstan-type MessageRevokeRequestOutput MessageTargetRequestOutput
- * @phpstan-type MessageTargetRequestInput array{ account_id: string, conversation_id: string, message_id: string,
- *     sender_id?: string, ...<string, mixed>}
- * @phpstan-type MessageTargetRequestOutput array{ account_id: string, conversation_id: string, message_id: string,
- *     sender_id?: string, ...<string, mixed>}
- * @phpstan-type MessageWithOptionalCommerceInput (MessageCommerceInput|array{ id?: string,
- *     referral?: MessageReferralInput, type?: mixed, product?: never, order?: never, ...<string, mixed>})
- * @phpstan-type MessageWithOptionalCommerceOutput (MessageCommerceOutput|array{ id?: string,
- *     referral?: MessageReferralOutput, type?: mixed, product?: never, order?: never, ...<string, mixed>})
- * @phpstan-type MessageWithOptionalContactCardsInput array{ contacts?: list<ReceivedContactCardInput>, ...<string,
- *     mixed>}
- * @phpstan-type MessageWithOptionalContactCardsOutput array{ contacts?: list<ReceivedContactCardOutput>,
- *     ...<string, mixed>}
- * @phpstan-type MessageWithOptionalInteractiveInput (MessageInteractiveMessageInput|(array{ id?: string,
- *     referral?: MessageReferralInput, type: 'product', product: array{ id?: string, title?: string,
- *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
- *     order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type: 'order', product?: never, order: array{ id?: string, title?: string,
- *     item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{
- *     amount?: string, currency?: string}}, interactive?: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: MessageReferralInput, type?: mixed, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, ...<string, mixed>}))
- * @phpstan-type MessageWithOptionalInteractiveOutput (MessageInteractiveMessageOutput|(array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'product', product: array{ id?: string, title?: string,
- *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
- *     order?: never, interactive?: never, interactive_response?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'order', product?: never, order: array{ id?: string, title?: string,
- *     item_count?: int|string, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{
- *     amount?: string, currency?: string}}, interactive?: never, interactive_response?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: MessageReferralOutput, type?: mixed, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, ...<string, mixed>}))
- * @phpstan-type MessageWithOptionalLinkPreviewInput (MessageLinkPreviewMessageInput|(array{ id?: string,
- *     referral?: MessageReferralInput, type: 'interactive', interactive: (array{ kind: 'buttons'|'template',
- *     header: (array{ type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never,
- *     attachment: never}|array{ type: 'video', text: never, attachment: never}|array{ type: 'document',
- *     text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image',
- *     text?: never, attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
- *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
- *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput,
- *     type: 'interactive_response', interactive?: never, interactive_response: (array{
- *     kind: 'button'|'template_button', selected_id: string, selected_index?: int, title?: string}|array{
- *     kind: 'button'|'template_button', selected_id: string, selected_index: int, title?: string}|array{
- *     kind: 'button'|'template_button', selected_id: string, selected_index?: int, title: string}|array{
- *     kind: 'button'|'template_button', selected_id?: string, selected_index: int, title?: string}|array{
- *     kind: 'button'|'template_button', selected_id?: string, selected_index: int, title: string}|array{
- *     kind: 'button'|'template_button', selected_id?: string, selected_index?: int, title: string}),
- *     product?: never, order?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type: 'product', product: array{ id?: string, title?: string,
- *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
- *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: MessageReferralInput, type: 'order', product?: never, order: array{
- *     id?: string, title?: string, item_count?: int, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type?: mixed, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, ...<string, mixed>}))
- * @phpstan-type MessageWithOptionalLinkPreviewOutput (MessageLinkPreviewMessageOutput|(array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'interactive', interactive: (array{ kind: 'buttons'|'template',
- *     header: (array{ type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never,
- *     attachment: never}|array{ type: 'video', text: never, attachment: never}|array{ type: 'document',
- *     text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image',
- *     text?: never, attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
- *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
- *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
- *     order?: never, link_preview?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'interactive_response', interactive?: never,
- *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int|string, title: string}), product?: never, order?: never, link_preview?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
- *     type: 'order', product?: never, order: array{ id?: string, title?: string, item_count?: int|string,
- *     status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{ amount?: string,
- *     currency?: string}}, interactive?: never, interactive_response?: never, link_preview?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: MessageReferralOutput, type?: mixed, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, link_preview?: never, ...<string, mixed>}))
- * @phpstan-type MessageWithOptionalLiveLocationInput array<string, mixed>
- * @phpstan-type MessageWithOptionalLiveLocationOutput array<string, mixed>
- * @phpstan-type MessageWithOptionalPollInput (MessagePollMessageInput|(array{ id?: string,
- *     referral?: MessageReferralInput, type: 'link_preview', text?: string, link_preview: MessageLinkPreviewInput,
- *     product?: never, order?: never, interactive?: never, interactive_response?: never, poll?: never,
- *     poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput,
- *     type: 'interactive', interactive: (array{ kind: 'buttons'|'template', header: (array{ type: 'text',
- *     text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{ type: 'video',
- *     text: never, attachment: never}|array{ type: 'document', text: never, attachment: never}|array{ type: 'text',
- *     text: never, attachment: never}|array{ type: 'image', text?: never, attachment: array{ id?: string,
- *     type: 'image', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{
- *     id?: string, type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int,
- *     duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string, expired?: bool}}),
- *     body?: string, footer?: string, buttons?: list<MessageInteractiveButtonInput>}|array{
- *     kind: 'buttons'|'template', header: (array{ type: 'text', text: string, attachment?: never}|array{
- *     type: 'image', text: never, attachment: never}|array{ type: 'video', text: never, attachment: never}|array{
- *     type: 'document', text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{
- *     type: 'image', text?: never, attachment: array{ id?: string, type: 'image', url?: string,
- *     thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int,
- *     height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string,
- *     type: 'document', url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int,
- *     metadata?: array{ width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool},
- *     title?: string, description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons: list<MessageInteractiveButtonInput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int, file_length?: int, size?: int,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'video',
- *     text?: never, attachment: array{ id?: string, type: 'video', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int, duration_ms?: int, metadata?: array{ width?: int, height?: int,
- *     file_length?: int, size?: int, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int, duration_ms?: int, metadata?: array{
- *     width?: int, height?: int, file_length?: int, size?: int, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonInput>}), interactive_response?: never, product?: never, order?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type: 'interactive_response', interactive?: never,
- *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
- *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index: int,
- *     title?: string}|array{ kind: 'button'|'template_button', selected_id: string, selected_index?: int,
- *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
- *     title?: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index: int,
- *     title: string}|array{ kind: 'button'|'template_button', selected_id?: string, selected_index?: int,
- *     title: string}), product?: never, order?: never, link_preview?: never, poll?: never, poll_vote?: never,
- *     ...<string, mixed>}|array{ id?: string, referral?: MessageReferralInput, type: 'product', product: array{
- *     id?: string, title?: string, description?: string, url?: string, image_url?: string, price?: array{
- *     amount?: string, currency?: string}}, order?: never, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type: 'order', product?: never, order: array{ id?: string, title?: string,
- *     item_count?: int, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string, total?: array{
- *     amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
- *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralInput, type?: mixed, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}))
- * @phpstan-type MessageWithOptionalPollOutput (MessagePollMessageOutput|(array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'link_preview', text?: string,
- *     link_preview: MessageLinkPreviewOutput, product?: never, order?: never, interactive?: never,
- *     interactive_response?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'interactive', interactive: (array{ kind: 'buttons'|'template',
- *     header: (array{ type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never,
- *     attachment: never}|array{ type: 'video', text: never, attachment: never}|array{ type: 'document',
- *     text: never, attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image',
- *     text?: never, attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string,
- *     type: 'video', url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string,
- *     duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'document', text?: never, attachment: array{ id?: string, type: 'document',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons?: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer: string,
- *     buttons: list<MessageInteractiveButtonOutput>}|array{ kind: 'buttons'|'template', header?: (array{
- *     type: 'text', text: string, attachment?: never}|array{ type: 'image', text: never, attachment: never}|array{
- *     type: 'video', text: never, attachment: never}|array{ type: 'document', text: never,
- *     attachment: never}|array{ type: 'text', text: never, attachment: never}|array{ type: 'image', text?: never,
- *     attachment: array{ id?: string, type: 'image', url?: string, thumbnail_url?: string, mimetype?: string,
- *     size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string, height?: int|string,
- *     file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string, description?: string,
- *     expired?: bool}}|array{ type: 'video', text?: never, attachment: array{ id?: string, type: 'video',
- *     url?: string, thumbnail_url?: string, mimetype?: string, size?: int|string, duration_ms?: int|string,
- *     metadata?: array{ width?: int|string, height?: int|string, file_length?: int|string, size?: int|string,
- *     is_big_file?: bool}, title?: string, description?: string, expired?: bool}}|array{ type: 'document',
- *     text?: never, attachment: array{ id?: string, type: 'document', url?: string, thumbnail_url?: string,
- *     mimetype?: string, size?: int|string, duration_ms?: int|string, metadata?: array{ width?: int|string,
- *     height?: int|string, file_length?: int|string, size?: int|string, is_big_file?: bool}, title?: string,
- *     description?: string, expired?: bool}}), body?: string, footer?: string,
- *     buttons: list<MessageInteractiveButtonOutput>}), interactive_response?: never, product?: never,
- *     order?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
- *     referral?: MessageReferralOutput, type: 'interactive_response', interactive?: never,
- *     interactive_response: (array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id: string,
- *     selected_index?: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int|string, title?: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index: int|string, title: string}|array{ kind: 'button'|'template_button', selected_id?: string,
- *     selected_index?: int|string, title: string}), product?: never, order?: never, link_preview?: never,
  *     poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
- *     type: 'product', product: array{ id?: string, title?: string, description?: string, url?: string,
- *     image_url?: string, price?: array{ amount?: string, currency?: string}}, order?: never, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: MessageReferralOutput, type: 'order', product?: never, order: array{
- *     id?: string, title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined',
- *     thumbnail_url?: string, total?: array{ amount?: string, currency?: string}}, interactive?: never,
- *     interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never, ...<string,
- *     mixed>}|array{ id?: string, referral?: MessageReferralOutput, type?: mixed, product?: never, order?: never,
- *     interactive?: never, interactive_response?: never, link_preview?: never, poll?: never, poll_vote?: never,
- *     ...<string, mixed>}))
- * @phpstan-type MessageWithOptionalReferralInput array{ id?: string, referral?: MessageReferralInput, ...<string,
+ *     quoted_message?: QuotedMessageOutput, type: 'product', product: array{ id?: string, title?: string,
+ *     description?: string, url?: string, image_url?: string, price?: array{ amount?: string, currency?: string}},
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll?: never,
+ *     poll_vote?: never, ...<string, mixed>}|array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, type: 'order', product?: never, order: array{ id?: string,
+ *     title?: string, item_count?: int|string, status?: 'inquiry'|'accepted'|'declined', thumbnail_url?: string,
+ *     total?: array{ amount?: string, currency?: string}}, interactive?: never, interactive_response?: never,
+ *     link_preview?: never, poll?: never, poll_vote?: never, ...<string, mixed>}|array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type?: mixed, product?: never,
+ *     order?: never, interactive?: never, interactive_response?: never, link_preview?: never, poll?: never,
+ *     poll_vote?: never, ...<string, mixed>}))
+ * @phpstan-type MessageWithOptionalQuotedMessageInput array{ quoted_message?: QuotedMessageInput, ...<string,
  *     mixed>}
- * @phpstan-type MessageWithOptionalReferralOutput array{ id?: string, referral?: MessageReferralOutput, ...<string,
+ * @phpstan-type MessageWithOptionalQuotedMessageOutput array{ quoted_message?: QuotedMessageOutput, ...<string,
  *     mixed>}
+ * @phpstan-type MessageWithOptionalReferralInput array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: QuotedMessageInput, ...<string, mixed>}
+ * @phpstan-type MessageWithOptionalReferralOutput array{ id?: string, referral?: MessageReferralOutput,
+ *     quoted_message?: QuotedMessageOutput, ...<string, mixed>}
  * @phpstan-type OkDataInput array{ ok: true, ...<string, mixed>}
  * @phpstan-type OkDataOutput array{ ok: true, ...<string, mixed>}
  * @phpstan-type PasskeyResponseRequestInput array{ webauthn_response: string, ...<string, mixed>}
  * @phpstan-type PasskeyResponseRequestOutput array{ webauthn_response: string, ...<string, mixed>}
+ * @phpstan-type PaymentCardMessageInput array{ id: string, type: 'payment', payment: MessagePaymentInput,
+ *     text: string, reply_token?: never, ...<string, mixed>}
+ * @phpstan-type PaymentCardMessageOutput array{ id: string, type: 'payment', payment: MessagePaymentOutput,
+ *     text: string, reply_token?: never, ...<string, mixed>}
  * @phpstan-type PollMessagePayloadInput array{ type: 'poll', poll: SendMessagePollInput}
  * @phpstan-type PollMessagePayloadOutput array{ type: 'poll', poll: SendMessagePollOutput}
  * @phpstan-type PostInput array{ id: PostResourceIDInput, text?: string, author?: PostAuthorInput,
@@ -6386,10 +7032,11 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type PostResourceIDOutput string
  * @phpstan-type ProviderAuthSessionInput array{ account_id: string, provider: ProviderNameInput, auth_mode: string,
  *     status: string, auth_payload?: array<string, mixed>, authorize_url: string, expires_at: string,
- *     switchable: bool, available_auth_modes: list<string>, ...<string, mixed>}
+ *     switchable: bool, available_auth_modes: list<string>, redirect_url?: string, ...<string, mixed>}
  * @phpstan-type ProviderAuthSessionOutput array{ account_id: string, provider: ProviderNameOutput,
  *     auth_mode: string, status: string, auth_payload?: array<string, mixed>, authorize_url: string,
- *     expires_at: string, switchable: bool, available_auth_modes: list<string>, ...<string, mixed>}
+ *     expires_at: string, switchable: bool, available_auth_modes: list<string>, redirect_url?: string, ...<string,
+ *     mixed>}
  * @phpstan-type ProviderInputNameInput 'telegram'|'whatsapp'|'line'|'twitter'|'facebook'|'zalo'|'tiktok'|'whatsapp-protocol'|'x'|'x_client'|'twitter_client'
  * @phpstan-type ProviderInputNameOutput 'telegram'|'whatsapp'|'line'|'twitter'|'facebook'|'zalo'|'tiktok'|'whatsapp-protocol'|'x'|'x_client'|'twitter_client'
  * @phpstan-type ProviderNameInput 'telegram'|'whatsapp'|'line'|'twitter'|'facebook'|'zalo'|'tiktok'|'whatsapp-protocol'
@@ -6412,6 +7059,50 @@ namespace UnifyPort\Sdk\Generated;
  *     ...<string, mixed>}
  * @phpstan-type QRAuthCheckPayloadOutput array{ type?: string, qr_code?: string, public_key?: FreeFormObjectOutput,
  *     ...<string, mixed>}
+ * @phpstan-type QuotedMessageInput array{ id: string, kind?: 'message'|'status',
+ *     conversation?: QuotedMessageConversationInput, sender?: QuotedMessageSenderInput, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentInput>}
+ * @phpstan-type QuotedMessageOutput array{ id: string, kind?: 'message'|'status',
+ *     conversation?: QuotedMessageConversationOutput, sender?: QuotedMessageSenderOutput, text?: string,
+ *     attachments?: list<QuotedMessageAttachmentOutput>}
+ * @phpstan-type QuotedMessageAttachmentInput array{ type: 'image'|'video'|'audio'|'document', id?: string,
+ *     url?: MessageLinkPreviewHTTPURLInput, thumbnail_url?: MessageLinkPreviewHTTPURLInput, mimetype?: string,
+ *     title?: string, description?: string, size?: int, duration_ms?: int, metadata?: QuotedMessageDimensionsInput}
+ * @phpstan-type QuotedMessageAttachmentOutput array{ type: 'image'|'video'|'audio'|'document', id?: string,
+ *     url?: MessageLinkPreviewHTTPURLOutput, thumbnail_url?: MessageLinkPreviewHTTPURLOutput, mimetype?: string,
+ *     title?: string, description?: string, size?: int|string, duration_ms?: int|string,
+ *     metadata?: QuotedMessageDimensionsOutput}
+ * @phpstan-type QuotedMessageConversationInput array{ id: string, type: ConversationTypeInput}
+ * @phpstan-type QuotedMessageConversationOutput array{ id: string, type: ConversationTypeOutput}
+ * @phpstan-type QuotedMessageDimensionsInput array{ width?: int, height?: int}
+ * @phpstan-type QuotedMessageDimensionsOutput array{ width?: int|string, height?: int|string}
+ * @phpstan-type QuotedMessageSenderInput array{ id: string, type?: 'user'|'bot', name?: string}
+ * @phpstan-type QuotedMessageSenderOutput array{ id: string, type?: 'user'|'bot', name?: string}
+ * @phpstan-type QuotedMessageWebhookEventInput (array{ id: string, type: 'message.received'|'message.updated',
+ *     provider: 'whatsapp', account_id: string, occurred_at: string, data: array{ message: array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message: array{ id: string, kind?: 'message'|'status',
+ *     conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{ id: string,
+ *     type?: 'user'|'bot', name?: string}, text?: string, attachments?: list<QuotedMessageAttachmentInput>},
+ *     ...<string, mixed>}, messages?: list<MessageWithOptionalQuotedMessageInput>, ...<string, mixed>}, ...<string,
+ *     mixed>}|array{ id: string, type: 'conversation.history', provider: 'whatsapp', account_id: string,
+ *     occurred_at: string, data: array{ message?: array{ id?: string, referral?: MessageReferralInput,
+ *     quoted_message?: array{ id: string, kind?: 'message'|'status', conversation?: array{ id: string,
+ *     type: 'user'|'group'|'channel'}, sender?: array{ id: string, type?: 'user'|'bot', name?: string},
+ *     text?: string, attachments?: list<QuotedMessageAttachmentInput>}, ...<string, mixed>},
+ *     messages: list<MessageWithOptionalQuotedMessageInput>, ...<string, mixed>}, ...<string, mixed>})
+ * @phpstan-type QuotedMessageWebhookEventOutput (array{ id: string, type: 'message.received'|'message.updated',
+ *     provider: 'whatsapp', account_id: string, occurred_at: string, data: array{ message: array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message: array{ id: string, kind?: 'message'|'status',
+ *     conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{ id: string,
+ *     type?: 'user'|'bot', name?: string}, text?: string, attachments?: list<QuotedMessageAttachmentOutput>},
+ *     ...<string, mixed>}, messages?: list<MessageWithOptionalQuotedMessageOutput>, ...<string, mixed>},
+ *     ...<string, mixed>}|array{ id: string, type: 'conversation.history', provider: 'whatsapp',
+ *     account_id: string, occurred_at: string, data: array{ message?: array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: array{ id: string, kind?: 'message'|'status',
+ *     conversation?: array{ id: string, type: 'user'|'group'|'channel'}, sender?: array{ id: string,
+ *     type?: 'user'|'bot', name?: string}, text?: string, attachments?: list<QuotedMessageAttachmentOutput>},
+ *     ...<string, mixed>}, messages: list<MessageWithOptionalQuotedMessageOutput>, ...<string, mixed>}, ...<string,
+ *     mixed>})
  * @phpstan-type ReceivedContactCardInput array{ name?: string, vcard: string}
  * @phpstan-type ReceivedContactCardOutput array{ name?: string, vcard: string}
  * @phpstan-type RecipientInput array{ id: string, type: ConversationTypeInput, ...<string, mixed>}
@@ -6457,9 +7148,11 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type SendMessageResultOutput array{ message_id: string, account_id: string, status: string,
  *     provider_ref?: string, reply_token?: string, ...<string, mixed>}
  * @phpstan-type SessionImportRequestInput array{ session_url?: string,
- *     'whatsapp-protocol'?: WhatsAppProtocolSessionImportParamsInput, ...<string, mixed>}
+ *     'whatsapp-protocol'?: WhatsAppProtocolSessionImportParamsInput, tiktok?: TikTokSessionImportParamsInput,
+ *     ...<string, mixed>}
  * @phpstan-type SessionImportRequestOutput array{ session_url?: string,
- *     'whatsapp-protocol'?: WhatsAppProtocolSessionImportParamsOutput, ...<string, mixed>}
+ *     'whatsapp-protocol'?: WhatsAppProtocolSessionImportParamsOutput, tiktok?: TikTokSessionImportParamsOutput,
+ *     ...<string, mixed>}
  * @phpstan-type StandardEventTypeInput '*'|'contact.updated'|'post.comment.created'|'message.received'|'message.updated'|'message.deleted'|'message.read'|'message.reaction'|'message.delivered'|'call.incoming'|'call.answered'|'call.ended'|'conversation.updated'|'conversation.deleted'|'conversation.cleared'|'conversation.history'|'group.updated'|'group.join_request'|'account.status.updated'|'account.profile.updated'|'account.started'|'account.history.synced'|'account.auth.required'|'account.auth.succeeded'|'account.auth.failed'
  * @phpstan-type StandardEventTypeOutput '*'|'contact.updated'|'post.comment.created'|'message.received'|'message.updated'|'message.deleted'|'message.read'|'message.reaction'|'message.delivered'|'call.incoming'|'call.answered'|'call.ended'|'conversation.updated'|'conversation.deleted'|'conversation.cleared'|'conversation.history'|'group.updated'|'group.join_request'|'account.status.updated'|'account.profile.updated'|'account.started'|'account.history.synced'|'account.auth.required'|'account.auth.succeeded'|'account.auth.failed'
  * @phpstan-type StartCodeAuthDataInput array{ provider: ProviderNameInput, action: 'start_auth', status?: string,
@@ -6476,6 +7169,26 @@ namespace UnifyPort\Sdk\Generated;
  *     file_key: mixed, ...<string, mixed>})
  * @phpstan-type TextMessagePayloadInput array{ type: 'text', text: string, caption?: string, ...<string, mixed>}
  * @phpstan-type TextMessagePayloadOutput array{ type: 'text', text: string, caption?: string, ...<string, mixed>}
+ * @phpstan-type TikTokSessionCookieInput array{ name: string, value: string, domain: string, path: string,
+ *     expires?: float|int, secure?: bool, http_only?: bool, same_site?: string, ...<string, mixed>}
+ * @phpstan-type TikTokSessionCookieOutput array{ name: string, value: string, domain: string, path: string,
+ *     expires?: float|int|string, secure?: bool, http_only?: bool, same_site?: string, ...<string, mixed>}
+ * @phpstan-type TikTokSessionImportParamsInput array{ user_id?: string, cookies: list<TikTokSessionCookieInput>}
+ * @phpstan-type TikTokSessionImportParamsOutput array{ user_id?: string, cookies: list<TikTokSessionCookieOutput>}
+ * @phpstan-type TikTokSharedPostMessageInput array{ type: 'shared_post', shared_post: array{ post_id: string,
+ *     cover_url?: string, video_url?: string, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type TikTokSharedPostMessageOutput array{ type: 'shared_post', shared_post: array{ post_id: string,
+ *     cover_url?: string, video_url?: string, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type TikTokSharedPostReceivedWebhookEventInput array{ id: string, type: 'message.received',
+ *     provider: 'tiktok', account_id: string, occurred_at: string, data: array{ message: array{ id?: string,
+ *     referral?: MessageReferralInput, quoted_message?: QuotedMessageInput, type: 'shared_post',
+ *     shared_post: array{ post_id: string, cover_url?: string, video_url?: string, ...<string, mixed>}, ...<string,
+ *     mixed>}, messages?: list<MessageWithOptionalReferralInput>, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type TikTokSharedPostReceivedWebhookEventOutput array{ id: string, type: 'message.received',
+ *     provider: 'tiktok', account_id: string, occurred_at: string, data: array{ message: array{ id?: string,
+ *     referral?: MessageReferralOutput, quoted_message?: QuotedMessageOutput, type: 'shared_post',
+ *     shared_post: array{ post_id: string, cover_url?: string, video_url?: string, ...<string, mixed>}, ...<string,
+ *     mixed>}, messages?: list<MessageWithOptionalReferralOutput>, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type WebhookEndpointInput array{ id: string, account_id?: string, url: string,
  *     status: 'active'|'inactive', subscribed_events?: list<StandardEventTypeInput>, signing_enabled: bool,
  *     retry_policy?: FreeFormObjectInput, ...<string, mixed>}
@@ -6506,6 +7219,14 @@ namespace UnifyPort\Sdk\Generated;
  *     sync_to_device_contacts?: bool}
  * @phpstan-type WhatsAppDeviceIDInput int
  * @phpstan-type WhatsAppDeviceIDOutput int|string
+ * @phpstan-type WhatsAppGroupMentionAllWebhookEventInput array{ id: string,
+ *     type: 'message.received'|'message.updated', provider: 'whatsapp', account_id: string, occurred_at: string,
+ *     data: array{ conversation: array{ id: string, type: 'group', ...<string, mixed>}, message: array{
+ *     id?: string, mention_all?: bool, ...<string, mixed>}, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type WhatsAppGroupMentionAllWebhookEventOutput array{ id: string,
+ *     type: 'message.received'|'message.updated', provider: 'whatsapp', account_id: string, occurred_at: string,
+ *     data: array{ conversation: array{ id: string, type: 'group', ...<string, mixed>}, message: array{
+ *     id?: string, mention_all?: bool, ...<string, mixed>}, ...<string, mixed>}, ...<string, mixed>}
  * @phpstan-type WhatsAppMessageDeviceSenderInput array{ id?: string, device_id?: WhatsAppDeviceIDInput, ...<string,
  *     mixed>}
  * @phpstan-type WhatsAppMessageDeviceSenderOutput array{ id?: string, device_id?: WhatsAppDeviceIDOutput,
@@ -6567,7 +7288,8 @@ namespace UnifyPort\Sdk\Generated;
  *     headers?: array<string, string>, body: AccountCreateRequestInput}
  * @phpstan-type CreateAccountOperationResponse ResponseMetaOutput&array{ data: AccountOutput, ...<string, mixed>}
  * @phpstan-type CreateAccountAuthSessionOperationRequest array{ params: array{ path: array{ account_id: string},
- *     header?: array<string, string>}, headers?: array<string, string>}
+ *     header?: array<string, string>}, headers?: array<string, string>, body?: array{ redirect_url?: string,
+ *     ...<string, mixed>}}
  * @phpstan-type CreateAccountAuthSessionOperationResponse ResponseMetaOutput&array{
  *     data: ProviderAuthSessionOutput, ...<string, mixed>}
  * @phpstan-type CreateApiKeyOperationRequest array{ params?: array{ header?: array<string, string>},
@@ -6597,6 +7319,12 @@ namespace UnifyPort\Sdk\Generated;
  *     header?: array<string, string>}, headers?: array<string, string>}
  * @phpstan-type DeleteAccountOperationResponse (ResponseMetaOutput&array{ data: AccountOperationOutput, ...<string,
  *     mixed>})|null
+ * @phpstan-type DeleteConversationOperationRequest array{ params: array{ path: array{ account_id: string},
+ *     header?: array<string, string>}, headers?: array<string, string>, body: array{ conversation_id: string,
+ *     provider_data: array{ last_message_id: string, last_message_sent_at: string,
+ *     last_message_direction: 'inbound'|'outbound', last_message_sender_id?: string}}}
+ * @phpstan-type DeleteConversationOperationResponse ResponseMetaOutput&array{ data: OkDataOutput, ...<string,
+ *     mixed>}
  * @phpstan-type DeleteConversationLabelOperationRequest array{ params: array{ path: array{ account_id: string},
  *     header?: array<string, string>}, headers?: array<string, string>, body: ConversationLabelDeleteRequestInput}
  * @phpstan-type DeleteConversationLabelOperationResponse ResponseMetaOutput&array{
@@ -6820,6 +7548,11 @@ namespace UnifyPort\Sdk\Generated;
  * @phpstan-type UpdateAccountOperationRequest array{ params: array{ path: array{ account_id: string},
  *     header?: array<string, string>}, headers?: array<string, string>, body: AccountUpdateRequestInput}
  * @phpstan-type UpdateAccountOperationResponse ResponseMetaOutput&array{ data: AccountOutput, ...<string, mixed>}
+ * @phpstan-type UpdateAccountProfileOperationRequest array{ params: array{ path: array{ account_id: string},
+ *     header?: array<string, string>}, headers?: array<string, string>, body: AccountProfileUpdateRequestInput}
+ * @phpstan-type UpdateAccountProfileOperationResponse (ResponseMetaOutput&array{
+ *     data: AccountProfileUpdateResultOutput, ...<string, mixed>})|(ResponseMetaOutput&array{
+ *     data: AccountProfileFieldResultsOutput, ...<string, mixed>})
  * @phpstan-type UpdateApiKeyStatusOperationRequest array{ params: array{ path: array{ key_id: string},
  *     header?: array<string, string>}, headers?: array<string, string>, body: APIKeyStatusUpdateRequestInput}
  * @phpstan-type UpdateApiKeyStatusOperationResponse ResponseMetaOutput&array{ data: APIKeyOutput, ...<string,

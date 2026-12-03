@@ -54,6 +54,8 @@ use UnifyPort\Sdk\RequestExecutionOptions;
  * @phpstan-import-type DeactivateWebhookEndpointOperationResponse from ApiTypes
  * @phpstan-import-type DeleteAccountOperationRequest from ApiTypes
  * @phpstan-import-type DeleteAccountOperationResponse from ApiTypes
+ * @phpstan-import-type DeleteConversationOperationRequest from ApiTypes
+ * @phpstan-import-type DeleteConversationOperationResponse from ApiTypes
  * @phpstan-import-type DeleteConversationLabelOperationRequest from ApiTypes
  * @phpstan-import-type DeleteConversationLabelOperationResponse from ApiTypes
  * @phpstan-import-type DeleteWebhookEndpointOperationRequest from ApiTypes
@@ -170,6 +172,8 @@ use UnifyPort\Sdk\RequestExecutionOptions;
  * @phpstan-import-type UnpinConversationOperationResponse from ApiTypes
  * @phpstan-import-type UpdateAccountOperationRequest from ApiTypes
  * @phpstan-import-type UpdateAccountOperationResponse from ApiTypes
+ * @phpstan-import-type UpdateAccountProfileOperationRequest from ApiTypes
+ * @phpstan-import-type UpdateAccountProfileOperationResponse from ApiTypes
  * @phpstan-import-type UpdateApiKeyStatusOperationRequest from ApiTypes
  * @phpstan-import-type UpdateApiKeyStatusOperationResponse from ApiTypes
  * @phpstan-import-type UpdateGroupInfoOperationRequest from ApiTypes
@@ -354,6 +358,19 @@ trait UnifyPortDeviceClientMethods
         ?RequestExecutionOptions $execution = null,
     ): ApiResult {
         return $this->executeOperation('deleteAccount', $request, $execution);
+    }
+
+    /**
+     * 删除会话
+     *
+     * @param DeleteConversationOperationRequest|OperationRequest $request
+     * @return ApiResult<DeleteConversationOperationResponse>
+     */
+    public function deleteConversation(
+        array|OperationRequest $request,
+        ?RequestExecutionOptions $execution = null,
+    ): ApiResult {
+        return $this->executeOperation('deleteConversation', $request, $execution);
     }
 
     /**
@@ -1108,6 +1125,19 @@ trait UnifyPortDeviceClientMethods
         ?RequestExecutionOptions $execution = null,
     ): ApiResult {
         return $this->executeOperation('updateAccount', $request, $execution);
+    }
+
+    /**
+     * 修改渠道账号本人资料
+     *
+     * @param UpdateAccountProfileOperationRequest|OperationRequest $request
+     * @return ApiResult<UpdateAccountProfileOperationResponse>
+     */
+    public function updateAccountProfile(
+        array|OperationRequest $request,
+        ?RequestExecutionOptions $execution = null,
+    ): ApiResult {
+        return $this->executeOperation('updateAccountProfile', $request, $execution);
     }
 
     /**
