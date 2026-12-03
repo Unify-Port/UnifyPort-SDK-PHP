@@ -2,7 +2,7 @@
 
 # Device API operation reference
 
-The PHP SDK exposes all 78 public Device API operations.
+The PHP SDK exposes all 80 public Device API operations.
 
 `UnifyPort\Sdk\Generated\ApiTypes` generates input/output component schema aliases and per-operation
 request/response aliases from the same OpenAPI document. Method PHPDoc imports the matching aliases;
@@ -24,6 +24,7 @@ a response alias describes the complete success envelope in `ApiResult::$data`
 | Webhook Endpoints | `createWebhookEndpoint` | POST | `/v1/webhook-endpoints` | `CreateWebhookEndpointOperationRequest` | `CreateWebhookEndpointOperationResponse` | yes | never | input |
 | Webhook Endpoints | `deactivateWebhookEndpoint` | POST | `/v1/webhook-endpoints/{endpoint_id}/deactivate` | `DeactivateWebhookEndpointOperationRequest` | `DeactivateWebhookEndpointOperationResponse` | yes | never | - |
 | Accounts | `deleteAccount` | DELETE | `/v1/accounts/{account_id}` | `DeleteAccountOperationRequest` | `DeleteAccountOperationResponse` | yes | never | - |
+| Conversations | `deleteConversation` | POST | `/v1/accounts/{account_id}/conversations/delete` | `DeleteConversationOperationRequest` | `DeleteConversationOperationResponse` | yes | never | - |
 | Conversations | `deleteConversationLabel` | POST | `/v1/accounts/{account_id}/conversations/labels/delete` | `DeleteConversationLabelOperationRequest` | `DeleteConversationLabelOperationResponse` | yes | never | - |
 | Webhook Endpoints | `deleteWebhookEndpoint` | DELETE | `/v1/webhook-endpoints/{endpoint_id}` | `DeleteWebhookEndpointOperationRequest` | `DeleteWebhookEndpointOperationResponse` | yes | never | - |
 | Messages | `editMessage` | POST | `/v1/messages/edit` | `EditMessageOperationRequest` | `EditMessageOperationResponse` | yes | never | - |
@@ -82,6 +83,7 @@ a response alias describes the complete success envelope in `ApiResult::$data`
 | Conversations | `unmuteConversation` | POST | `/v1/accounts/{account_id}/conversations/unmute` | `UnmuteConversationOperationRequest` | `UnmuteConversationOperationResponse` | yes | never | - |
 | Conversations | `unpinConversation` | POST | `/v1/accounts/{account_id}/conversations/unpin` | `UnpinConversationOperationRequest` | `UnpinConversationOperationResponse` | yes | never | - |
 | Accounts | `updateAccount` | PATCH | `/v1/accounts/{account_id}` | `UpdateAccountOperationRequest` | `UpdateAccountOperationResponse` | yes | never | input/output |
+| Accounts | `updateAccountProfile` | PATCH | `/v1/accounts/{account_id}/profile` | `UpdateAccountProfileOperationRequest` | `UpdateAccountProfileOperationResponse` | yes | never | input |
 | API Keys | `updateApiKeyStatus` | PATCH | `/v1/api-keys/{key_id}` | `UpdateApiKeyStatusOperationRequest` | `UpdateApiKeyStatusOperationResponse` | yes | never | - |
 | Groups | `updateGroupInfo` | POST | `/v1/accounts/{account_id}/groups/update-info` | `UpdateGroupInfoOperationRequest` | `UpdateGroupInfoOperationResponse` | yes | never | - |
 | Groups | `updateGroupJoinRequests` | POST | `/v1/accounts/{account_id}/groups/join-requests/update` | `UpdateGroupJoinRequestsOperationRequest` | `UpdateGroupJoinRequestsOperationResponse` | yes | never | - |

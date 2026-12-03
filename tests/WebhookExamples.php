@@ -40,6 +40,10 @@ namespace UnifyPort\Sdk\Tests;
  * @phpstan-import-type WhatsAppAccountAuthFailedWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
  * @phpstan-import-type AccountProfileUpdatedWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
  * @phpstan-import-type AccountStartedWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
+ * @phpstan-import-type QuotedMessageWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
+ * @phpstan-import-type WhatsAppGroupMentionAllWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
+ * @phpstan-import-type MessagePaymentReceivedWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
+ * @phpstan-import-type TikTokSharedPostReceivedWebhookEventOutput from \UnifyPort\Sdk\Generated\ApiTypes
  */
 final class WebhookExamples
 {
@@ -51,7 +55,7 @@ final class WebhookExamples
             'type' => 'message.received',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -68,7 +72,7 @@ final class WebhookExamples
                     'id' => '9007199254740993',
                     'direction' => 'inbound',
                     'text' => 'Hello',
-                    'sent_at' => '2026-01-01T00:00:00.123456789Z',
+                    'sent_at' => '2026-01-01T00:00:00.123456Z',
                     'reply_to_message_id' => '9007199254740991',
                 ],
                 'event' => [
@@ -86,7 +90,7 @@ final class WebhookExamples
             'type' => 'message.received',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -119,7 +123,7 @@ final class WebhookExamples
             'type' => 'message.received',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -177,7 +181,7 @@ final class WebhookExamples
             'type' => 'message.received',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -219,7 +223,7 @@ final class WebhookExamples
             'type' => 'message.received',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -260,7 +264,7 @@ final class WebhookExamples
             'type' => 'account.auth.succeeded',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -283,7 +287,7 @@ final class WebhookExamples
             'type' => 'account.status.updated',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -306,7 +310,7 @@ final class WebhookExamples
             'type' => 'account.auth.failed',
             'provider' => 'facebook',
             'account_id' => 'acc_example',
-            'occurred_at' => '2026-01-01T00:00:00.123456789Z',
+            'occurred_at' => '2026-01-01T00:00:00.123456Z',
             'data' => [
                 'account' => [
                     'provider_account_ref' => '9007199254740997',
@@ -409,8 +413,113 @@ final class WebhookExamples
         ];
     }
 
-    /** @return ConversationDisappearingMessagesUpdatedWebhookEventOutput */
+    /** @return ContactUpdatedWebhookEventOutput */
     public static function example11(): array
+    {
+        return [
+            'id' => 'evt_example_194',
+            'type' => 'contact.updated',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-06T03:00:00Z',
+            'data' => [
+                'contact' => [
+                    'id' => '100000000000002@lid',
+                    'conversation_id' => '100000000000002@lid',
+                    'push_name' => 'Example nickname',
+                ],
+                'event' => [
+                    'kind' => 'contact_updated',
+                    'source' => 'push_name',
+                    'changed_fields' => [
+                        'push_name',
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /** @return ContactUpdatedWebhookEventOutput */
+    public static function example12(): array
+    {
+        return [
+            'id' => 'evt_example_195',
+            'type' => 'contact.updated',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-06T03:05:00Z',
+            'data' => [
+                'contact' => [
+                    'id' => '100000000000002@lid',
+                    'avatar_url' => 'https://assets.example.com/contact-avatar.jpg',
+                ],
+                'event' => [
+                    'kind' => 'contact_updated',
+                    'source' => 'avatar_change',
+                    'changed_fields' => [
+                        'avatar_url',
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /** @return ContactUpdatedWebhookEventOutput */
+    public static function example13(): array
+    {
+        return [
+            'id' => 'evt_example_196',
+            'type' => 'contact.updated',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-06T03:06:00.123Z',
+            'data' => [
+                'contact' => [
+                    'id' => '100000000000002@lid',
+                    'conversation_id' => '100000000000002@lid',
+                    'note' => 'Follow up tomorrow',
+                ],
+                'event' => [
+                    'kind' => 'contact_updated',
+                    'source' => 'note',
+                    'changed_fields' => [
+                        'note',
+                    ],
+                    'changed_at' => '2026-11-06T03:06:00.123Z',
+                ],
+            ],
+        ];
+    }
+
+    /** @return ContactUpdatedWebhookEventOutput */
+    public static function example14(): array
+    {
+        return [
+            'id' => 'evt_example_197',
+            'type' => 'contact.updated',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-06T03:06:01.123Z',
+            'data' => [
+                'contact' => [
+                    'id' => '100000000000002@lid',
+                    'conversation_id' => '100000000000002@lid',
+                    'note' => '',
+                ],
+                'event' => [
+                    'kind' => 'contact_updated',
+                    'source' => 'note',
+                    'changed_fields' => [
+                        'note',
+                    ],
+                    'changed_at' => '2026-11-06T03:06:01.123Z',
+                ],
+            ],
+        ];
+    }
+
+    /** @return ConversationDisappearingMessagesUpdatedWebhookEventOutput */
+    public static function example15(): array
     {
         return [
             'id' => 'evt_example_130476',
@@ -442,7 +551,7 @@ final class WebhookExamples
     }
 
     /** @return ConversationDisappearingMessagesUpdatedWebhookEventOutput */
-    public static function example12(): array
+    public static function example16(): array
     {
         return [
             'id' => 'evt_example_131405',
@@ -474,7 +583,7 @@ final class WebhookExamples
     }
 
     /** @return ConversationDisappearingMessagesUpdatedWebhookEventOutput */
-    public static function example13(): array
+    public static function example17(): array
     {
         return [
             'id' => 'evt_example_132320',
@@ -506,7 +615,7 @@ final class WebhookExamples
     }
 
     /** @return ConversationDisappearingMessagesUpdatedWebhookEventOutput */
-    public static function example14(): array
+    public static function example18(): array
     {
         return [
             'id' => 'evt_example_133252',
@@ -532,7 +641,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePinUpdatedWebhookEventOutput */
-    public static function example15(): array
+    public static function example19(): array
     {
         return [
             'id' => 'evt_example_134940',
@@ -571,7 +680,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePinUpdatedWebhookEventOutput */
-    public static function example16(): array
+    public static function example20(): array
     {
         return [
             'id' => 'evt_example_136025',
@@ -604,7 +713,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePinUpdatedWebhookEventOutput */
-    public static function example17(): array
+    public static function example21(): array
     {
         return [
             'id' => 'evt_example_136901',
@@ -633,7 +742,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePollReceivedWebhookEventOutput */
-    public static function example18(): array
+    public static function example22(): array
     {
         return [
             'id' => 'evt_example_138228',
@@ -677,7 +786,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePollVoteUpdatedWebhookEventOutput */
-    public static function example19(): array
+    public static function example23(): array
     {
         return [
             'id' => 'evt_example_140068',
@@ -715,7 +824,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePollVoteUpdatedWebhookEventOutput */
-    public static function example20(): array
+    public static function example24(): array
     {
         return [
             'id' => 'evt_example_141122',
@@ -753,7 +862,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePollVoteUpdatedWebhookEventOutput */
-    public static function example21(): array
+    public static function example25(): array
     {
         return [
             'id' => 'evt_example_142170',
@@ -789,7 +898,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePollVoteUpdatedWebhookEventOutput */
-    public static function example22(): array
+    public static function example26(): array
     {
         return [
             'id' => 'evt_example_143180',
@@ -825,7 +934,7 @@ final class WebhookExamples
     }
 
     /** @return MessagePollHistoryWebhookEventOutput */
-    public static function example23(): array
+    public static function example27(): array
     {
         return [
             'id' => 'evt_example_144750',
@@ -872,7 +981,7 @@ final class WebhookExamples
     }
 
     /** @return MessageLinkPreviewReceivedWebhookEventOutput */
-    public static function example24(): array
+    public static function example28(): array
     {
         return [
             'id' => 'evt_example_146824',
@@ -908,7 +1017,7 @@ final class WebhookExamples
     }
 
     /** @return MessageLinkPreviewReceivedWebhookEventOutput */
-    public static function example25(): array
+    public static function example29(): array
     {
         return [
             'id' => 'evt_example_147918',
@@ -938,7 +1047,7 @@ final class WebhookExamples
     }
 
     /** @return MessageLinkPreviewUpdatedWebhookEventOutput */
-    public static function example26(): array
+    public static function example30(): array
     {
         return [
             'id' => 'evt_example_149615',
@@ -967,7 +1076,7 @@ final class WebhookExamples
     }
 
     /** @return MessageLinkPreviewUpdatedWebhookEventOutput */
-    public static function example27(): array
+    public static function example31(): array
     {
         return [
             'id' => 'evt_example_150448',
@@ -997,7 +1106,7 @@ final class WebhookExamples
     }
 
     /** @return MessageLinkPreviewUpdatedWebhookEventOutput */
-    public static function example28(): array
+    public static function example32(): array
     {
         return [
             'id' => 'evt_example_151301',
@@ -1023,7 +1132,7 @@ final class WebhookExamples
     }
 
     /** @return MessageLinkPreviewHistoryWebhookEventOutput */
-    public static function example29(): array
+    public static function example33(): array
     {
         return [
             'id' => 'evt_example_152781',
@@ -1080,7 +1189,7 @@ final class WebhookExamples
     }
 
     /** @return MessageInteractiveReceivedWebhookEventOutput */
-    public static function example30(): array
+    public static function example34(): array
     {
         return [
             'id' => 'evt_example_155214',
@@ -1136,7 +1245,7 @@ final class WebhookExamples
     }
 
     /** @return MessageInteractiveReceivedWebhookEventOutput */
-    public static function example31(): array
+    public static function example35(): array
     {
         return [
             'id' => 'evt_example_156729',
@@ -1198,7 +1307,7 @@ final class WebhookExamples
     }
 
     /** @return MessageInteractiveReceivedWebhookEventOutput */
-    public static function example32(): array
+    public static function example36(): array
     {
         return [
             'id' => 'evt_example_158417',
@@ -1235,7 +1344,7 @@ final class WebhookExamples
     }
 
     /** @return MessageInteractiveReceivedWebhookEventOutput */
-    public static function example33(): array
+    public static function example37(): array
     {
         return [
             'id' => 'evt_example_159498',
@@ -1270,7 +1379,7 @@ final class WebhookExamples
     }
 
     /** @return MessageInteractiveUpdatedWebhookEventOutput */
-    public static function example34(): array
+    public static function example38(): array
     {
         return [
             'id' => 'evt_example_161269',
@@ -1304,7 +1413,7 @@ final class WebhookExamples
     }
 
     /** @return MessageInteractiveHistoryWebhookEventOutput */
-    public static function example35(): array
+    public static function example39(): array
     {
         return [
             'id' => 'evt_example_163002',
@@ -1382,7 +1491,7 @@ final class WebhookExamples
     }
 
     /** @return MessageCommerceReceivedWebhookEventOutput */
-    public static function example36(): array
+    public static function example40(): array
     {
         return [
             'id' => 'evt_example_166040',
@@ -1427,7 +1536,7 @@ final class WebhookExamples
     }
 
     /** @return MessageCommerceReceivedWebhookEventOutput */
-    public static function example37(): array
+    public static function example41(): array
     {
         return [
             'id' => 'evt_example_167385',
@@ -1467,7 +1576,7 @@ final class WebhookExamples
     }
 
     /** @return MessageCommerceUpdatedWebhookEventOutput */
-    public static function example38(): array
+    public static function example42(): array
     {
         return [
             'id' => 'evt_example_169196',
@@ -1501,7 +1610,7 @@ final class WebhookExamples
     }
 
     /** @return MessageCommerceUpdatedWebhookEventOutput */
-    public static function example39(): array
+    public static function example43(): array
     {
         return [
             'id' => 'evt_example_170114',
@@ -1538,7 +1647,7 @@ final class WebhookExamples
     }
 
     /** @return MessageCommerceHistoryWebhookEventOutput */
-    public static function example40(): array
+    public static function example44(): array
     {
         return [
             'id' => 'evt_example_171797',
@@ -1611,7 +1720,7 @@ final class WebhookExamples
     }
 
     /** @return WhatsAppMessageDeviceWebhookEventOutput */
-    public static function example41(): array
+    public static function example45(): array
     {
         return [
             'id' => 'evt_example_174750',
@@ -1638,7 +1747,7 @@ final class WebhookExamples
     }
 
     /** @return MessageReferralReceivedWebhookEventOutput */
-    public static function example42(): array
+    public static function example46(): array
     {
         return [
             'id' => 'evt_example_176338',
@@ -1690,7 +1799,7 @@ final class WebhookExamples
     }
 
     /** @return MessageReferralReceivedWebhookEventOutput */
-    public static function example43(): array
+    public static function example47(): array
     {
         return [
             'id' => 'evt_example_178242',
@@ -1723,7 +1832,7 @@ final class WebhookExamples
     }
 
     /** @return MessageReferralUpdatedWebhookEventOutput */
-    public static function example44(): array
+    public static function example48(): array
     {
         return [
             'id' => 'evt_example_179990',
@@ -1775,7 +1884,7 @@ final class WebhookExamples
     }
 
     /** @return ConversationHistoryWebhookEventOutput */
-    public static function example45(): array
+    public static function example49(): array
     {
         return [
             'id' => 'evt_example_183342',
@@ -1808,7 +1917,7 @@ final class WebhookExamples
     }
 
     /** @return ConversationHistoryWebhookEventOutput */
-    public static function example46(): array
+    public static function example50(): array
     {
         return [
             'id' => 'evt_example_184219',
@@ -1829,8 +1938,55 @@ final class WebhookExamples
         ];
     }
 
+    /** @return ConversationHistoryWebhookEventOutput */
+    public static function example51(): array
+    {
+        return [
+            'id' => 'evt_example_72',
+            'type' => 'conversation.history',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-19T00:43:40Z',
+            'data' => [
+                'conversation' => [
+                    'id' => '100000000001@lid',
+                    'type' => 'user',
+                ],
+                'messages' => [
+                    [
+                        'id' => 'MSG_EXAMPLE_02',
+                        'direction' => 'inbound',
+                        'sent_at' => '2026-11-19T00:43:40Z',
+                        'type' => 'payment',
+                        'text' => 'Example Store: +5500000000000',
+                        'payment' => [
+                            'kind' => 'payment_info',
+                            'currency' => 'BRL',
+                            'total_amount' => [
+                                'value' => 0,
+                                'offset' => 100,
+                            ],
+                            'reference_id' => 'REF_EXAMPLE_02',
+                            'pix_static_code' => [
+                                'merchant_name' => 'Example Store',
+                                'key' => '+5500000000000',
+                                'key_type' => 'PHONE',
+                            ],
+                            'order' => [
+                                'status' => 'pending',
+                            ],
+                        ],
+                        'sender' => [
+                            'id' => '100000000001@lid',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+
     /** @return MessageReferralHistoryWebhookEventOutput */
-    public static function example47(): array
+    public static function example52(): array
     {
         return [
             'id' => 'evt_example_185631',
@@ -1893,7 +2049,7 @@ final class WebhookExamples
     }
 
     /** @return CallMessageReceivedWebhookEventOutput */
-    public static function example48(): array
+    public static function example53(): array
     {
         return [
             'id' => 'evt_example_call_offered_001',
@@ -1925,7 +2081,7 @@ final class WebhookExamples
     }
 
     /** @return CallMessageUpdatedWebhookEventOutput */
-    public static function example49(): array
+    public static function example54(): array
     {
         return [
             'id' => 'evt_example_call_accepted_001',
@@ -1956,7 +2112,7 @@ final class WebhookExamples
     }
 
     /** @return CallMessageUpdatedWebhookEventOutput */
-    public static function example50(): array
+    public static function example55(): array
     {
         return [
             'id' => 'evt_example_call_ended_001',
@@ -1986,7 +2142,7 @@ final class WebhookExamples
     }
 
     /** @return CallMessageUpdatedWebhookEventOutput */
-    public static function example51(): array
+    public static function example56(): array
     {
         return [
             'id' => 'evt_example_call_ended_001',
@@ -2009,7 +2165,7 @@ final class WebhookExamples
     }
 
     /** @return CallMessageUpdatedWebhookEventOutput */
-    public static function example52(): array
+    public static function example57(): array
     {
         return [
             'id' => 'evt_example_call_ended_002',
@@ -2032,7 +2188,7 @@ final class WebhookExamples
     }
 
     /** @return WhatsAppAccountAuthFailedWebhookEventOutput */
-    public static function example53(): array
+    public static function example58(): array
     {
         return [
             'id' => 'evt_whatsapp_example_auth_failed',
@@ -2058,7 +2214,7 @@ final class WebhookExamples
     }
 
     /** @return AccountProfileUpdatedWebhookEventOutput */
-    public static function example54(): array
+    public static function example59(): array
     {
         return [
             'id' => 'evt_profile_7e91d2c4',
@@ -2090,7 +2246,7 @@ final class WebhookExamples
     }
 
     /** @return AccountProfileUpdatedWebhookEventOutput */
-    public static function example55(): array
+    public static function example60(): array
     {
         return [
             'id' => 'evt_profile_avatar_a21e7d9c',
@@ -2119,7 +2275,7 @@ final class WebhookExamples
     }
 
     /** @return AccountStartedWebhookEventOutput */
-    public static function example56(): array
+    public static function example61(): array
     {
         return [
             'id' => 'evt_acc_2b3c4d5e6f',
@@ -2132,6 +2288,199 @@ final class WebhookExamples
                 'event' => [
                     'kind' => 'account_started',
                     'runtime_status' => 'running',
+                ],
+            ],
+        ];
+    }
+
+    /** @return QuotedMessageWebhookEventOutput */
+    public static function example62(): array
+    {
+        return [
+            'id' => 'evt_example_8',
+            'type' => 'message.received',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-04T03:00:00Z',
+            'data' => [
+                'conversation' => [
+                    'id' => '200@lid',
+                    'type' => 'user',
+                ],
+                'sender' => [
+                    'id' => '200@lid',
+                    'type' => 'user',
+                ],
+                'message' => [
+                    'id' => 'REPLY_EXAMPLE',
+                    'direction' => 'inbound',
+                    'text' => 'Hy',
+                    'reply_to_message_id' => 'STATUS_EXAMPLE',
+                    'quoted_message' => [
+                        'id' => 'STATUS_EXAMPLE',
+                        'kind' => 'status',
+                        'conversation' => [
+                            'id' => 'status@broadcast',
+                            'type' => 'channel',
+                        ],
+                        'sender' => [
+                            'id' => '300@lid',
+                            'type' => 'user',
+                        ],
+                        'text' => 'Example offer',
+                        'attachments' => [
+                            [
+                                'type' => 'image',
+                                'mimetype' => 'image/jpeg',
+                                'url' => 'https://media.example.com/original.jpg',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /** @return WhatsAppGroupMentionAllWebhookEventOutput */
+    public static function example63(): array
+    {
+        return [
+            'id' => 'evt_example_207',
+            'type' => 'message.received',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-12T10:19:07Z',
+            'data' => [
+                'conversation' => [
+                    'id' => '120363000000000001@g.us',
+                    'type' => 'group',
+                ],
+                'sender' => [
+                    'id' => '100000000000001@lid',
+                    'type' => 'user',
+                ],
+                'message' => [
+                    'id' => 'MSG_GROUP_EXAMPLE',
+                    'direction' => 'inbound',
+                    'text' => '@all @100000000000002 Please read the notice',
+                    'mention_all' => true,
+                    'mentions' => [
+                        [
+                            'id' => '100000000000002@lid',
+                        ],
+                    ],
+                ],
+                'event' => [
+                    'kind' => 'message_received',
+                ],
+            ],
+        ];
+    }
+
+    /** @return WhatsAppGroupMentionAllWebhookEventOutput */
+    public static function example64(): array
+    {
+        return [
+            'id' => 'evt_example_208',
+            'type' => 'message.updated',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-12T10:19:37Z',
+            'data' => [
+                'conversation' => [
+                    'id' => '120363000000000001@g.us',
+                    'type' => 'group',
+                ],
+                'message' => [
+                    'id' => 'MSG_GROUP_EXAMPLE',
+                    'type' => 'link_preview',
+                    'text' => 'Please read https://example.com/notice',
+                    'mention_all' => false,
+                    'link_preview' => [
+                        'url' => 'https://example.com/notice',
+                        'title' => 'Example notice',
+                    ],
+                ],
+                'event' => [
+                    'kind' => 'message_updated',
+                ],
+            ],
+        ];
+    }
+
+    /** @return MessagePaymentReceivedWebhookEventOutput */
+    public static function example65(): array
+    {
+        return [
+            'id' => 'evt_example_71',
+            'type' => 'message.received',
+            'provider' => 'whatsapp',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-19T00:43:33Z',
+            'data' => [
+                'conversation' => [
+                    'id' => '100000000001@lid',
+                    'type' => 'user',
+                ],
+                'sender' => [
+                    'id' => '100000000001@lid',
+                    'type' => 'user',
+                ],
+                'event' => [
+                    'kind' => 'message_received',
+                ],
+                'message' => [
+                    'id' => 'MSG_EXAMPLE_01',
+                    'direction' => 'inbound',
+                    'sent_at' => '2026-11-19T00:43:33Z',
+                    'type' => 'payment',
+                    'text' => 'Example Store: +5500000000000',
+                    'payment' => [
+                        'kind' => 'review_and_pay',
+                        'currency' => 'BRL',
+                        'total_amount' => [
+                            'value' => 8000,
+                            'offset' => 100,
+                        ],
+                        'reference_id' => 'REF_EXAMPLE_01',
+                        'pix_static_code' => [
+                            'merchant_name' => 'Example Store',
+                            'key' => '+5500000000000',
+                            'key_type' => 'PHONE',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /** @return TikTokSharedPostReceivedWebhookEventOutput */
+    public static function example66(): array
+    {
+        return [
+            'id' => 'evt_example_81',
+            'type' => 'message.received',
+            'provider' => 'tiktok',
+            'account_id' => 'acc_example',
+            'occurred_at' => '2026-11-01T09:00:00Z',
+            'data' => [
+                'conversation' => [
+                    'id' => '0:1:1001:1002',
+                    'type' => 'user',
+                ],
+                'sender' => [
+                    'id' => '1002',
+                    'type' => 'user',
+                ],
+                'message' => [
+                    'id' => '7000000000000000081',
+                    'type' => 'shared_post',
+                    'direction' => 'inbound',
+                    'shared_post' => [
+                        'post_id' => '7000000000000000012',
+                        'cover_url' => 'https://media.example.com/cover.webp',
+                        'video_url' => 'https://www.tiktok.com/@example_creator/video/7000000000000000012',
+                    ],
                 ],
             ],
         ];

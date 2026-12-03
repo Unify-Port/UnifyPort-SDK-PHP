@@ -39,6 +39,28 @@ final class ContractSyncTest extends TestCase
         }
     }
 
+    public function testOptionalAuthBodyAndPartialProfileResults(): void
+    {
+        // 旧授权请求保留空正文，207 的字段状态要分别交给调用方处理。
+        $http = new QueueHttpClient([
+            new Response(201, [], '{"data":{}}'),
+            new Response(201, [], '{"data":{}}'),
+            new Response(207, [], '{"data":{"display_name":"rejected","avatar_url":"confirmed"}}'),
+        ]);
+        $client = SdkFactory::client($http);
+        $path = ['params' => ['path' => ['account_id' => 'acc_example']]];
+        $redirect = ['redirect_url' => 'https://example.com/done'];
+        $client->createAccountAuthSession($path);
+        $client->createAccountAuthSession($path + ['body' => $redirect]);
+        self::assertSame('', (string) $http->requests[0]->getBody());
+        self::assertSame($redirect, json_decode((string) $http->requests[1]->getBody(), true));
+        $result = $client->updateAccountProfile($path + ['body' => [
+            'display_name' => 'Example', 'avatar_url' => 'https://example.com/a.png',
+        ]]);
+        self::assertSame(207, $result->status);
+        self::assertSame(['display_name' => 'rejected', 'avatar_url' => 'confirmed'], $result->data['data']);
+    }
+
     public function testDeletePreservesAcceptedOperationAndLegacyNoContent(): void
     {
         $http = new QueueHttpClient([
@@ -104,7 +126,7 @@ final class ContractSyncTest extends TestCase
     {
         $examples = json_decode((string) file_get_contents(__DIR__ . '/fixtures/webhook-examples.json'), true);
         self::assertIsArray($examples);
-        self::assertCount(57, $examples);
+        self::assertCount(67, $examples);
         foreach ($examples as $index => $example) {
             self::assertIsArray($example);
             self::assertIsString($example['schema']);
