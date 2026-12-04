@@ -7,7 +7,7 @@ Official PHP 8.2+ SDK for the public UnifyPort Device API. It exposes all 80 pub
 The SDK tracks approved public Node source `e63d334` (`0.6.0` package metadata at that commit). The OpenAPI contract and generated parity manifest are committed so future Node changes can be detected automatically.
 
 
-Prepared SDK version: `0.3.0` (unreleased). See [release notes](docs/release-notes.md) and the [migration guide](docs/migration.md).
+SDK `0.3.0` is available on [Packagist](https://packagist.org/packages/unifyport/sdk#v0.3.0). See [release notes](docs/release-notes.md) and the [migration guide](docs/migration.md).
 
 ## Status and scope
 
@@ -26,7 +26,7 @@ This repository does not include the private MCP package from the Node workspace
 
 ## Installation
 
-After the package is published to Packagist:
+Install from Packagist:
 
 ```bash
 composer require unifyport/sdk
@@ -245,6 +245,6 @@ composer parity:check -- ../UnifyPort-SDK-Nodejs
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing the contract, generator, runtime, or public API. Security reports should follow [SECURITY.md](SECURITY.md).
 
-The synchronization baseline is approved Node source `e63d334`, not a claim that npm has released these capabilities. No package is published by this update. See [Contract update](docs/contract-update.md).
+The synchronization baseline is approved Node source `e63d334`, not a claim that npm has released these capabilities. See [Contract update](docs/contract-update.md).
 
 [Facebook channel support](docs/facebook.md) covers session authorization, supported messages and standard callbacks.

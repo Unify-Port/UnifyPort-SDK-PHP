@@ -7,7 +7,7 @@
 当前基线对齐已批准的公开 Node 源码 `e63d334`，该 commit 的包版本元数据为 `0.6.0`。仓库提交 OpenAPI 契约和生成的 parity manifest，后续可以自动发现 Node SDK 漂移。
 
 
-当前准备的 SDK 版本为 `0.3.0`，尚未发布。详见[发布说明](docs/zh-CN/release-notes.md)和[迁移指南](docs/zh-CN/migration.md)。
+SDK `0.3.0` 已发布到 [Packagist](https://packagist.org/packages/unifyport/sdk#v0.3.0)。详见[发布说明](docs/zh-CN/release-notes.md)和[迁移指南](docs/zh-CN/migration.md)。
 
 ## 范围
 
@@ -26,7 +26,7 @@ SDK 源码沿用 Node package 的 MIT License；精确 contract 快照保留上�
 
 ## 安装
 
-发布到 Packagist 后执行：
+从 Packagist 安装：
 
 ```bash
 composer require unifyport/sdk
@@ -246,6 +246,6 @@ composer parity:check -- ../UnifyPort-SDK-Nodejs
 
 修改 contract、generator、runtime 或公开 API 前请阅读 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。安全问题按 [SECURITY.zh-CN.md](SECURITY.zh-CN.md) 报告。
 
-当前同步基线是已批准的 Node 源码 `e63d334`，不代表 npm 已发布同等能力。本轮未发布任何包。详见 [本次契约更新](docs/zh-CN/contract-update.md)。
+当前同步基线是已批准的 Node 源码 `e63d334`，不代表 npm 已发布同等能力。详见 [本次契约更新](docs/zh-CN/contract-update.md)。
 
 [Facebook 渠道支持](docs/zh-CN/facebook.md)说明 session 授权、消息能力和标准回调。

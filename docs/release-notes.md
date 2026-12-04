@@ -2,7 +2,9 @@
 
 [English](release-notes.md) | [简体中文](zh-CN/release-notes.md)
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-03)
+
+Published on [Packagist](https://packagist.org/packages/unifyport/sdk#v0.3.0).
 
 This version adds `updateAccountProfile` for online WhatsApp Protocol accounts and `deleteConversation` for WhatsApp. On HTTP 207 inspect both profile field outcomes. An acknowledged deletion is confirmed separately by the device event. Verify an uncertain write before repeating it.
 
