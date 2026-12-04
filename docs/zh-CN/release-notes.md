@@ -2,7 +2,9 @@
 
 [English](../release-notes.md) | [简体中文](release-notes.md)
 
-## 0.3.0（待发布）
+## 0.3.0（2026-12-03）
+
+已发布到 [Packagist](https://packagist.org/packages/unifyport/sdk#v0.3.0)。
 
 本版新增 WhatsApp 协议号本人资料更新 `updateAccountProfile` 和 WhatsApp 会话删除 `deleteConversation`。资料更新返回 HTTP 207 时须逐项检查结果。删除请求受理后，通过设备回调确认结果。写入结果未知时请先核对。
 
